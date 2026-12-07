@@ -1,0 +1,88 @@
+import { PRODUCTS } from '../data/catalog';
+
+export default function Products({ onSelectProduct }) {
+  return (
+    <section
+      id="products"
+      className="py-section-sm lg:py-section-lg bg-pure-white border-b border-outline-variant"
+    >
+      <div className="max-w-7xl mx-auto px-page-margin">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col gap-3 max-w-xl">
+            <span className="font-label text-label-sm uppercase text-on-surface-variant">
+              The Architectural Collection
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase">
+              Three Signature Finishes.
+            </h2>
+          </div>
+          <p className="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+            Milled from solid anodized aluminum and ceramic composites to disappear effortlessly
+            into refined residential and commercial interiors.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          {PRODUCTS.map((product) => (
+            <article
+              key={product.id}
+              className="card-3d-lift group bg-pure-white border border-outline-variant rounded-xs flex flex-col justify-between h-full hover:-translate-y-1.5"
+            >
+              <div
+                onClick={() => onSelectProduct(product)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectProduct(product);
+                  }
+                }}
+                className="bg-surface aspect-[3/4] overflow-hidden cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <img
+                  src={product.image}
+                  alt={product.alt}
+                  className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
+                />
+              </div>
+
+              <div className="p-gutter-lg flex flex-col gap-3 flex-1 justify-between">
+                <div className="flex flex-col gap-2">
+                  <header className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-title text-title-lg text-on-surface">{product.name}</h3>
+                  </header>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    {product.shortDesc}
+                  </p>
+                  <div className="pt-2 flex items-center gap-2 text-on-surface-variant">
+                    <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                      air
+                    </span>
+                    <span className="font-mono text-mono-sm tabular-nums">{product.specLine}</span>
+                  </div>
+                </div>
+
+                <footer className="pt-4 mt-2 border-t border-outline-variant flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    className="group/btn inline-flex items-center gap-2 text-primary font-label text-label-lg uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  >
+                    <span>View Details</span>
+                    <span
+                      className="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover/btn:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      arrow_right_alt
+                    </span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -11,6 +11,9 @@ export default function ScrollVideoShowcase({
   trackHeightClass = 'h-[220vh]',
   smoothing = 0.16,
   finishAt = 0.88,
+  mobileContain = false,
+  mobileBgClass = '',
+  mobileEdgeColor = '',
 }) {
   const normalizedSegments = useMemo(
     () =>
@@ -179,7 +182,13 @@ export default function ScrollVideoShowcase({
       }`}
     >
       <div
-        className={`sticky w-full overflow-hidden flex items-center justify-center bg-primary ${
+        className={`sticky w-full overflow-hidden flex items-center justify-center ${
+          mobileBgClass
+            ? `${mobileBgClass} md:bg-primary`
+            : mobileContain
+              ? 'bg-[#C9CBBC] md:bg-primary'
+              : 'bg-primary'
+        } ${
           fitBelowNavbar ? 'top-20 h-[calc(100vh-5rem)]' : 'top-0 h-screen'
         }`}
       >
@@ -193,11 +202,32 @@ export default function ScrollVideoShowcase({
             muted
             playsInline
             preload="auto"
-            className={`absolute inset-0 w-full h-full object-cover transform-gpu ${
+            className={`absolute inset-0 w-full h-full ${
+              mobileContain ? 'object-contain md:object-cover' : 'object-cover'
+            } transform-gpu ${
               fitBelowNavbar ? 'object-top' : 'object-center'
             } ${idx === activeIndex ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`}
           />
         ))}
+
+        {mobileEdgeColor && (
+          <>
+            <div
+              className="pointer-events-none md:hidden absolute inset-x-0 top-0 h-16 z-[2]"
+              style={{
+                background: `linear-gradient(to bottom, ${mobileEdgeColor} 75%, transparent 100%)`,
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-10 z-[2]"
+              style={{
+                background: `linear-gradient(to top, ${mobileEdgeColor} 55%, transparent 100%)`,
+              }}
+              aria-hidden="true"
+            />
+          </>
+        )}
 
         {activeChapter && (
           <>
@@ -206,15 +236,34 @@ export default function ScrollVideoShowcase({
               aria-hidden="true"
             />
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] max-w-7xl mx-auto px-page-margin pb-12 sm:pb-16 flex flex-col items-start gap-6">
-              <div className="flex flex-col gap-3 max-w-xl text-on-primary">
-                <h2 className="font-display text-display-lg-mobile lg:text-display-lg uppercase text-on-primary text-balance">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] max-w-7xl mx-auto px-4 sm:px-page-margin pb-8 sm:pb-16 flex flex-col items-start gap-4 sm:gap-6">
+              <div
+                key={activeChapter.title}
+                className="flex flex-col gap-2 sm:gap-3 w-full min-w-0 max-w-xl text-on-primary"
+              >
+                {activeChapter.eyebrow && (
+                  <div className="chapter-eyebrow-enter flex items-center gap-2.5">
+                    <span className="w-6 h-px bg-tertiary" aria-hidden="true" />
+                    <span className="font-label text-[11px] sm:text-label-sm uppercase tracking-widest text-on-primary/85">
+                      {activeChapter.eyebrow}
+                    </span>
+                  </div>
+                )}
+
+                <h2 className="chapter-title-enter font-display text-[26px] leading-[32px] sm:text-display-lg-mobile lg:text-display-lg uppercase text-on-primary text-balance break-words">
                   {activeChapter.title}
                 </h2>
 
-                <p className="font-body text-body-lg text-on-primary/85 max-w-md text-pretty">
+                <p className="chapter-subtitle-enter font-body text-sm sm:text-body-lg text-on-primary/85 max-w-md text-pretty">
                   {activeChapter.subtitle}
                 </p>
+
+                <div className="md:hidden mt-1 w-28 h-[2px] bg-pure-white/20 overflow-hidden rounded-full">
+                  <div
+                    className="h-full bg-pure-white transition-[width] duration-75"
+                    style={{ width: `${Math.round(progress * 100)}%` }}
+                  />
+                </div>
               </div>
             </div>
           </>

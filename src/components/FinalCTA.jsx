@@ -5,7 +5,7 @@ export default function FinalCTA() {
         <span className="font-label text-label-sm uppercase text-on-surface/80">
           Begin Your Ritual
         </span>
-        <h2 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+        <h2 className="font-display text-[26px] leading-[32px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance break-words">
           Make Every Space Unforgettable.
         </h2>
         <p className="font-body text-body-lg text-on-surface/80 max-w-xl text-pretty">

@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -99,7 +105,35 @@
   box-shadow: 0 24px 48px -12px rgba(32, 39, 40, 0.08);
 }
 
+@keyframes chapterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.chapter-eyebrow-enter {
+  animation: chapterReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.chapter-title-enter {
+  animation: chapterReveal 620ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.chapter-subtitle-enter {
+  animation: chapterReveal 660ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .chapter-eyebrow-enter,
+  .chapter-title-enter,
+  .chapter-subtitle-enter,
   .hero-3d-card,
   .hero-sheen,
   .particle-1,

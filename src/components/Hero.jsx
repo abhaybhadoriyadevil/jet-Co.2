@@ -55,7 +55,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance">
+          <h1 className="font-display text-[26px] leading-[32px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance break-words">
             Transform Spaces Into Experiences.
           </h1>
 
@@ -81,7 +81,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="grid grid-cols-3 gap-6 pt-6 mt-2 border-t border-outline-variant max-w-lg">
+          <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 mt-2 border-t border-outline-variant max-w-lg">
             <div className="flex flex-col gap-1">
               <span className="font-mono text-mono-sm text-on-surface tabular-nums">28 dB</span>
               <span className="font-label text-label-sm uppercase text-on-surface-variant">

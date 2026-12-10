@@ -260,9 +260,9 @@ export default function App() {
               ariaLabel="Interactive 3D Signature Finishes Showcase"
               videoSrc={isMobile ? videoThreeMobileSrc : videoThreeSrc}
               chapters={THREE_MP4_CHAPTERS}
-              trackHeightClass="h-[300vh]"
-              smoothing={0.14}
-              finishAt={0.86}
+              trackHeightClass="h-[400vh]"
+              smoothing={0.09}
+              finishAt={0.94}
               mobileContain
               mobileBgClass="bg-[#C9CBBC]"
             />
@@ -275,9 +275,9 @@ export default function App() {
               ariaLabel="Interactive 3D Mist & Engineering Showcase"
               videoSrc={isMobile ? videoTwoMobileSrc : videoTwoSrc}
               chapters={isMobile ? TWO_MP4_MOBILE_CHAPTERS : undefined}
-              trackHeightClass={isMobile ? 'h-[360vh]' : 'h-[220vh]'}
-              smoothing={isMobile ? 0.1 : 0.4}
-              finishAt={isMobile ? 0.92 : 0.78}
+              trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
+              smoothing={isMobile ? 0.06 : 0.08}
+              finishAt={0.95}
             />
             <Experience />
             <ScrollVideoShowcase

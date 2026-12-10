@@ -8,17 +8,39 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ activePage = 'home', onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLinkClick = (e, item) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    setMobileOpen(false);
+    if (item.href === '#products') {
+      onNavigate('products');
+    } else {
+      onNavigate('home', item.href);
+    }
+  };
 
   return (
     <header
       id="site-header"
-      className="fixed top-0 inset-x-0 z-50 bg-transparent text-on-primary transition-colors duration-state-change ease-state-change"
+      className={`fixed top-0 inset-x-0 z-50 text-on-primary transition-colors duration-state-change ease-state-change ${
+        activePage === 'products'
+          ? 'bg-primary/95 backdrop-blur-md border-b border-pure-white/10'
+          : 'bg-transparent'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-page-margin h-14 flex items-center justify-between gap-6">
         <a
           href="#home"
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              setMobileOpen(false);
+              onNavigate('home', '#home');
+            }
+          }}
           className="flex items-center gap-2 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
         >
           <img
@@ -36,6 +58,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => handleLinkClick(e, item)}
               className="font-label text-label-sm uppercase text-on-primary hover:text-on-primary/75 transition-colors duration-state-change"
             >
               {item.label}
@@ -46,6 +69,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="#products"
+            onClick={(e) => handleLinkClick(e, { href: '#products' })}
             className="hidden md:inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xs font-label text-label-sm uppercase bg-pure-white text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
           >
             <span>Explore Diffusers</span>
@@ -72,7 +96,7 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleLinkClick(e, item)}
                 className="font-label text-label-lg uppercase text-on-primary py-1"
               >
                 {item.label}
@@ -80,7 +104,7 @@ export default function Navbar() {
             ))}
             <a
               href="#products"
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => handleLinkClick(e, { href: '#products' })}
               className="mt-2 inline-flex items-center justify-center bg-pure-white text-primary px-gutter-lg py-gutter-md rounded-xs font-label text-label-lg uppercase"
             >
               <span>Explore Diffusers</span>

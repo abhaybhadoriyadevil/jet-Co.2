@@ -14,6 +14,7 @@ export default function ScrollVideoShowcase({
   mobileContain = false,
   mobileBgClass = '',
   mobileEdgeColor = '',
+  blurWatermark = false,
 }) {
   const normalizedSegments = useMemo(
     () =>
@@ -209,6 +210,21 @@ export default function ScrollVideoShowcase({
             } ${idx === activeIndex ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`}
           />
         ))}
+
+        {blurWatermark && (
+          <div
+            className="pointer-events-none absolute bottom-0 right-0 w-44 h-28 sm:w-64 sm:h-32 z-[2]"
+            style={{
+              backdropFilter: 'blur(48px) brightness(0.82)',
+              WebkitBackdropFilter: 'blur(48px) brightness(0.82)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 75% 75% at 70% 65%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 95%)',
+              maskImage:
+                'radial-gradient(ellipse 75% 75% at 70% 65%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 95%)',
+            }}
+            aria-hidden="true"
+          />
+        )}
 
         {mobileEdgeColor && (
           <>

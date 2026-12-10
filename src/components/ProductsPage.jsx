@@ -1,0 +1,252 @@
+import { useState } from "react";
+import { CATALOG_PRODUCTS, PRODUCT_CATEGORIES } from "../data/catalog";
+import bannerHome from "../../assets/images/Banner.png";
+import bannerCommercial from "../../assets/images/banner 2.png";
+import bannerCar from "../../assets/images/banner 3.png";
+import bannerOils from "../../assets/images/banner 4.png";
+
+const CATEGORY_BANNERS = {
+  home: {
+    image: bannerHome,
+    alt: "JET CO. Home Aroma Diffusers Collection",
+    eyebrow: "Residential Collection",
+    title: "Home Aroma Diffusers",
+    subtitle:
+      "Quiet cold-air diffusion crafted for serene living rooms, bedrooms, and private suites.",
+  },
+  commercial: {
+    image: bannerCommercial,
+    alt: "JET CO. Commercial HVAC Diffusers Collection",
+    eyebrow: "Architectural & HVAC",
+    title: "Commercial Scent Systems",
+    subtitle:
+      "High-output multi-zone diffusion engineered for hotels, galleries, and flagship retail.",
+  },
+  car: {
+    image: bannerCar,
+    alt: "JET CO. Car & Portable Diffusers Collection",
+    eyebrow: "On-The-Go Luxury",
+    title: "Car & Portable Diffusers",
+    subtitle:
+      "Cordless waterless micro-nebulizers built for luxury cabins, travel, and compact spaces.",
+  },
+  oils: {
+    image: bannerOils,
+    alt: "JET CO. Fragrance & Botanical Oils Collection",
+    eyebrow: "Pure Botanicals",
+    title: "Fragrance & Essential Oils",
+    subtitle:
+      "100% waterless IFRA-certified concentrates formulated for effortless cold-air atomization.",
+  },
+};
+
+function ProductCard({ product, onSelectProduct }) {
+  return (
+    <article className="card-3d-lift group bg-pure-white border border-outline-variant rounded-xs flex flex-col justify-between h-full hover:-translate-y-1">
+      <div
+        onClick={() => onSelectProduct(product)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelectProduct(product);
+          }
+        }}
+        className="relative bg-surface aspect-square overflow-hidden cursor-pointer flex items-center justify-center p-3 sm:p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        <img
+          src={product.image}
+          alt={product.alt}
+          loading="lazy"
+          className={`w-full h-full object-contain transition-all duration-300 ease-out ${
+            product.blendMultiply ? "mix-blend-multiply " : ""
+          }${
+            product.hoverImage
+              ? "group-hover:opacity-0 group-hover:scale-95"
+              : "group-hover:scale-105"
+          }`}
+        />
+        {product.hoverImage && (
+          <img
+            src={product.hoverImage}
+            alt={`${product.name} lifestyle poster`}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
+          />
+        )}
+      </div>
+
+      <div className="p-3 sm:p-5 flex flex-col gap-2 sm:gap-3 flex-1 justify-between">
+        <div className="flex flex-col gap-1 sm:gap-1.5">
+          <span className="font-mono text-[10px] sm:text-mono-sm uppercase text-on-surface-variant">
+            {product.model}
+          </span>
+          <h3 className="font-title text-sm sm:text-title-md text-on-surface leading-snug">
+            {product.name}
+          </h3>
+          <p className="hidden sm:block font-body text-body-md text-on-surface-variant text-pretty line-clamp-2">
+            {product.shortDesc}
+          </p>
+          <div className="pt-1 flex items-center gap-1.5 text-on-surface-variant">
+            <span
+              className="material-symbols-outlined text-sm sm:text-body-lg shrink-0"
+              aria-hidden="true"
+            >
+              air
+            </span>
+            <span className="font-mono text-[11px] sm:text-mono-sm tabular-nums truncate">
+              {product.specLine}
+            </span>
+          </div>
+        </div>
+
+        <footer className="pt-2.5 sm:pt-3 mt-1 border-t border-outline-variant flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => onSelectProduct(product)}
+            className="group/btn inline-flex items-center gap-1.5 text-primary font-label text-[11px] sm:text-label-sm uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <span>View Specs</span>
+            <span
+              className="material-symbols-outlined text-sm sm:text-body-lg transition-transform duration-state-change group-hover/btn:translate-x-0.5"
+              aria-hidden="true"
+            >
+              arrow_right_alt
+            </span>
+          </button>
+        </footer>
+      </div>
+    </article>
+  );
+}
+
+export default function ProductsPage({ onSelectProduct, onBackHome }) {
+  const [activeCategory, setActiveCategory] = useState(
+    PRODUCT_CATEGORIES[0].id,
+  );
+
+  const categorySections = PRODUCT_CATEGORIES.filter(
+    (cat) => cat.id === activeCategory,
+  ).map((cat) => ({
+    ...cat,
+    items: CATALOG_PRODUCTS.filter((item) =>
+      item.categories
+        ? item.categories.includes(cat.id)
+        : item.category === cat.id,
+    ),
+  }));
+
+  const activeBanner =
+    CATEGORY_BANNERS[activeCategory] || CATEGORY_BANNERS.home;
+
+  return (
+    <section className="pt-20 sm:pt-28 pb-section-sm lg:pb-section-lg bg-surface min-h-screen border-b border-outline-variant">
+      <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
+        <div className="flex flex-col gap-4 sm:gap-6 pb-6 sm:pb-10 border-b border-outline-variant">
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="self-start inline-flex items-center gap-1.5 font-label text-xs sm:text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors"
+          >
+            <span
+              className="material-symbols-outlined text-base sm:text-body-lg"
+              aria-hidden="true"
+            >
+              arrow_back
+            </span>
+            <span>Back to Home</span>
+          </button>
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <span className="font-label text-[11px] sm:text-label-sm uppercase text-on-surface-variant">
+                Complete Product Catalog
+              </span>
+              <h1 className="font-display text-[28px] leading-[34px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase break-words">
+                Architectural Diffusers &amp; Oils.
+              </h1>
+            </div>
+            <p className="font-body text-xs sm:text-body-md text-on-surface-variant max-w-md text-pretty">
+              Explore our cold-air diffusion hardware arranged by
+              environment—from compact cabin units to full-scale commercial HVAC
+              systems and botanical oils.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Product categories"
+            className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"
+          >
+            {PRODUCT_CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`shrink-0 inline-flex items-center px-3.5 py-2 rounded-xs font-label text-[11px] sm:text-label-sm uppercase transition-colors ${
+                    isActive
+                      ? "bg-primary text-on-primary"
+                      : "bg-pure-white text-on-surface border border-outline-variant hover:border-primary/50"
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full overflow-hidden rounded-xs border border-outline-variant bg-primary">
+            <img
+              key={activeCategory}
+              src={activeBanner.image}
+              alt={activeBanner.alt}
+              className="w-full h-52 sm:h-72 md:h-80 lg:h-[420px] object-cover object-center block"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/45 to-primary/15"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 flex flex-col justify-end sm:justify-center p-4 sm:p-8 lg:p-10 max-w-xl text-on-primary">
+              <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-on-primary/85">
+                {activeBanner.eyebrow}
+              </span>
+              <h2 className="mt-1 font-headline text-xl sm:text-headline-md lg:text-headline-lg uppercase text-on-primary">
+                {activeBanner.title}
+              </h2>
+              <p className="mt-1 sm:mt-2 font-body text-xs sm:text-body-md text-on-primary/85 text-pretty line-clamp-2 sm:line-clamp-none">
+                {activeBanner.subtitle}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-8 sm:pt-12 flex flex-col gap-10 sm:gap-14">
+          {categorySections.map((section) => (
+            <div key={section.id} className="flex flex-col gap-4 sm:gap-6">
+              <div className="border-b border-outline-variant pb-2.5 sm:pb-3">
+                <h2 className="font-headline text-xl sm:text-headline-md text-on-surface uppercase">
+                  {section.label}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
+                {section.items.map((product) => (
+                  <ProductCard
+                    key={`${section.id}-${product.id}`}
+                    product={product}
+                    onSelectProduct={onSelectProduct}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

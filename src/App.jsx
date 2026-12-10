@@ -8,6 +8,7 @@ import videoTwoSrc from "../assets/2.mp4";
 import videoTwoMobileSrc from "../assets/2_M.mp4";
 import videoThreeSrc from "../assets/3.mp4";
 import videoThreeMobileSrc from "../assets/3_M.mp4";
+import videoSixSrc from "../assets/6.mp4";
 
 const FIRST_VIDEO_SEGMENTS = [{ src: videoOneSrc, startTime: 2 }];
 const FIRST_VIDEO_SEGMENTS_MOBILE = [{ src: videoOneMobileSrc, startTime: 2 }];
@@ -98,7 +99,31 @@ const TWO_MP4_MOBILE_CHAPTERS = [
     subtitle: "Precision airflow engineered for homes, lounges, and suites.",
   },
 ];
+
+const SIX_MP4_CHAPTERS = [
+  {
+    range: [0, 0.34],
+    eyebrow: "01 · Spatial Presence",
+    title: "Crafted For Every Interior",
+    subtitle:
+      "Scroll to experience how pure botanical mist transforms architectural space.",
+  },
+  {
+    range: [0.34, 0.68],
+    eyebrow: "02 · Balanced Dispersion",
+    title: "Effortless Scent Continuity",
+    subtitle:
+      "Micro-nebulized aroma lingers evenly from private suites to grand lobbies.",
+  },
+  {
+    range: [0.68, 1.01],
+    eyebrow: "03 · Timeless Ritual",
+    title: "Atmosphere In Motion",
+    subtitle: "Whisper-quiet cold-air diffusion designed for modern living.",
+  },
+];
 import Products from "./components/Products";
+import ProductsPage from "./components/ProductsPage";
 import Experience from "./components/Experience";
 import Applications from "./components/Applications";
 import WhyChooseUs from "./components/WhyChooseUs";
@@ -117,6 +142,27 @@ export default function App() {
       : false,
   );
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [activePage, setActivePage] = useState("home");
+
+  const handleNavigate = (page, hash) => {
+    setActivePage(page);
+    if (page === "products") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (hash) {
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, 40);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -178,6 +224,8 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar
+        activePage={activePage}
+        onNavigate={handleNavigate}
         cartCount={totalCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
@@ -185,46 +233,68 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <ScrollVideoShowcase
-          id="home"
-          ariaLabel="Interactive 3D Diffuser Showcase"
-          segments={
-            isMobile ? FIRST_VIDEO_SEGMENTS_MOBILE : FIRST_VIDEO_SEGMENTS
-          }
-          chapters={FIRST_VIDEO_CHAPTERS}
-          trackHeightClass="h-[300vh]"
-          smoothing={0.09}
-          finishAt={0.88}
-          mobileBgClass="bg-[#364447]"
-          mobileEdgeColor="#364447"
-          showScrollPrompt
-        />
-        <Hero />
-        <ScrollVideoShowcase
-          id="collection-3d"
-          ariaLabel="Interactive 3D Signature Finishes Showcase"
-          videoSrc={isMobile ? videoThreeMobileSrc : videoThreeSrc}
-          chapters={THREE_MP4_CHAPTERS}
-          trackHeightClass="h-[300vh]"
-          smoothing={0.14}
-          finishAt={0.86}
-          mobileContain
-          mobileBgClass="bg-[#C9CBBC]"
-        />
-        <Products onSelectProduct={setSelectedProduct} />
-        <ScrollVideoShowcase
-          id="showcase-3d"
-          ariaLabel="Interactive 3D Mist & Engineering Showcase"
-          videoSrc={isMobile ? videoTwoMobileSrc : videoTwoSrc}
-          chapters={isMobile ? TWO_MP4_MOBILE_CHAPTERS : undefined}
-          trackHeightClass={isMobile ? 'h-[360vh]' : 'h-[220vh]'}
-          smoothing={isMobile ? 0.1 : 0.4}
-          finishAt={isMobile ? 0.92 : 0.78}
-        />
-        <Experience />
-        <Applications />
-        <WhyChooseUs />
-        <FinalCTA />
+        {activePage === "products" ? (
+          <ProductsPage
+            onSelectProduct={setSelectedProduct}
+            onBackHome={() => handleNavigate("home")}
+          />
+        ) : (
+          <>
+            <ScrollVideoShowcase
+              id="home"
+              ariaLabel="Interactive 3D Diffuser Showcase"
+              segments={
+                isMobile ? FIRST_VIDEO_SEGMENTS_MOBILE : FIRST_VIDEO_SEGMENTS
+              }
+              chapters={FIRST_VIDEO_CHAPTERS}
+              trackHeightClass="h-[300vh]"
+              smoothing={0.09}
+              finishAt={0.88}
+              mobileBgClass="bg-[#364447]"
+              mobileEdgeColor="#364447"
+              showScrollPrompt
+            />
+            <Hero />
+            <ScrollVideoShowcase
+              id="collection-3d"
+              ariaLabel="Interactive 3D Signature Finishes Showcase"
+              videoSrc={isMobile ? videoThreeMobileSrc : videoThreeSrc}
+              chapters={THREE_MP4_CHAPTERS}
+              trackHeightClass="h-[300vh]"
+              smoothing={0.14}
+              finishAt={0.86}
+              mobileContain
+              mobileBgClass="bg-[#C9CBBC]"
+            />
+            <Products
+              onSelectProduct={setSelectedProduct}
+              onViewAllProducts={() => handleNavigate("products")}
+            />
+            <ScrollVideoShowcase
+              id="showcase-3d"
+              ariaLabel="Interactive 3D Mist & Engineering Showcase"
+              videoSrc={isMobile ? videoTwoMobileSrc : videoTwoSrc}
+              chapters={isMobile ? TWO_MP4_MOBILE_CHAPTERS : undefined}
+              trackHeightClass={isMobile ? 'h-[360vh]' : 'h-[220vh]'}
+              smoothing={isMobile ? 0.1 : 0.4}
+              finishAt={isMobile ? 0.92 : 0.78}
+            />
+            <Experience />
+            <ScrollVideoShowcase
+              id="atmosphere-3d"
+              ariaLabel="Interactive 3D Atmospheric Diffusion Showcase"
+              videoSrc={videoSixSrc}
+              chapters={SIX_MP4_CHAPTERS}
+              trackHeightClass="h-[300vh]"
+              smoothing={0.12}
+              finishAt={0.88}
+              blurWatermark
+            />
+            <Applications />
+            <WhyChooseUs />
+            <FinalCTA />
+          </>
+        )}
       </main>
 
       <Footer onSelectProduct={setSelectedProduct} />

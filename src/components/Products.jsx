@@ -1,6 +1,6 @@
 import { PRODUCTS } from '../data/catalog';
 
-export default function Products({ onSelectProduct }) {
+export default function Products({ onSelectProduct, onViewAllProducts }) {
   return (
     <section
       id="products"
@@ -82,6 +82,21 @@ export default function Products({ onSelectProduct }) {
             </article>
           ))}
         </div>
+
+        {onViewAllProducts && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={onViewAllProducts}
+              className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-xs font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span>Explore All Categories</span>
+              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                arrow_right_alt
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

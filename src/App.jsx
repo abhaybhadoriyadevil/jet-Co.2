@@ -285,9 +285,9 @@ export default function App() {
               ariaLabel="Interactive 3D Atmospheric Diffusion Showcase"
               videoSrc={videoSixSrc}
               chapters={SIX_MP4_CHAPTERS}
-              trackHeightClass="h-[300vh]"
-              smoothing={0.12}
-              finishAt={0.88}
+              trackHeightClass="h-[360vh]"
+              smoothing={0.14}
+              finishAt={0.82}
               blurWatermark
             />
             <Applications />

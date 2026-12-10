@@ -53,7 +53,7 @@ function ProductCard({ product, onSelectProduct }) {
             onSelectProduct(product);
           }
         }}
-        className="relative bg-surface aspect-square overflow-hidden cursor-pointer flex items-center justify-center p-3 sm:p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        className="relative bg-surface aspect-square overflow-hidden cursor-pointer flex items-center justify-center p-2.5 sm:p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <img
           src={product.image}
@@ -72,44 +72,44 @@ function ProductCard({ product, onSelectProduct }) {
             src={product.hoverImage}
             alt={`${product.name} lifestyle poster`}
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
+            className="absolute inset-0 w-full h-full object-contain opacity-0 scale-105 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
           />
         )}
       </div>
 
-      <div className="p-3 sm:p-5 flex flex-col gap-2 sm:gap-3 flex-1 justify-between">
+      <div className="p-2.5 sm:p-5 flex flex-col gap-1.5 sm:gap-3 flex-1 justify-between">
         <div className="flex flex-col gap-1 sm:gap-1.5">
-          <span className="font-mono text-[10px] sm:text-mono-sm uppercase text-on-surface-variant">
+          <span className="font-mono text-[10px] sm:text-mono-sm uppercase text-on-surface-variant truncate">
             {product.model}
           </span>
-          <h3 className="font-title text-sm sm:text-title-md text-on-surface leading-snug">
+          <h3 className="font-title text-[13px] leading-snug sm:text-title-md text-on-surface line-clamp-2">
             {product.name}
           </h3>
           <p className="hidden sm:block font-body text-body-md text-on-surface-variant text-pretty line-clamp-2">
             {product.shortDesc}
           </p>
-          <div className="pt-1 flex items-center gap-1.5 text-on-surface-variant">
+          <div className="pt-0.5 sm:pt-1 flex items-center gap-1 sm:gap-1.5 text-on-surface-variant min-w-0">
             <span
-              className="material-symbols-outlined text-sm sm:text-body-lg shrink-0"
+              className="material-symbols-outlined text-[13px] sm:text-body-lg shrink-0"
               aria-hidden="true"
             >
               air
             </span>
-            <span className="font-mono text-[11px] sm:text-mono-sm tabular-nums truncate">
+            <span className="font-mono text-[10px] sm:text-mono-sm tabular-nums truncate">
               {product.specLine}
             </span>
           </div>
         </div>
 
-        <footer className="pt-2.5 sm:pt-3 mt-1 border-t border-outline-variant flex items-center justify-between gap-2">
+        <footer className="pt-2 sm:pt-3 mt-1 border-t border-outline-variant flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectProduct(product)}
-            className="group/btn inline-flex items-center gap-1.5 text-primary font-label text-[11px] sm:text-label-sm uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            className="group/btn inline-flex items-center gap-1 sm:gap-1.5 text-primary font-label text-[10px] sm:text-label-sm uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             <span>View Specs</span>
             <span
-              className="material-symbols-outlined text-sm sm:text-body-lg transition-transform duration-state-change group-hover/btn:translate-x-0.5"
+              className="material-symbols-outlined text-[14px] sm:text-body-lg transition-transform duration-state-change group-hover/btn:translate-x-0.5"
               aria-hidden="true"
             >
               arrow_right_alt
@@ -205,7 +205,7 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
               key={activeCategory}
               src={activeBanner.image}
               alt={activeBanner.alt}
-              className="w-full h-52 sm:h-72 md:h-80 lg:h-[420px] object-cover object-center block"
+              className="w-full h-44 sm:h-64 md:h-80 lg:h-[420px] object-cover object-center block"
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/45 to-primary/15"
@@ -234,7 +234,7 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6 items-stretch">
                 {section.items.map((product) => (
                   <ProductCard
                     key={`${section.id}-${product.id}`}

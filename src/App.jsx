@@ -175,8 +175,26 @@ export default function App() {
     setSelectedProduct(product);
   };
 
+  const [introVisible, setIntroVisible] = useState(true);
+  const [introFading, setIntroFading] = useState(false);
+  const [introMode, setIntroMode] = useState("initial");
+  const [gifLoaded, setGifLoaded] = useState(false);
+  const [gifDone, setGifDone] = useState(false);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const [maxWaitElapsed, setMaxWaitElapsed] = useState(false);
+
   const handleNavigate = (page, hash) => {
+    const leavingOtherPageForHome = page === "home" && activePage !== "home";
     setActivePage(page);
+    if (leavingOtherPageForHome) {
+      setHeroVideoReady(false);
+      setMaxWaitElapsed(false);
+      setGifDone(false);
+      setGifLoaded(true);
+      setIntroMode("nav");
+      setIntroFading(false);
+      setIntroVisible(true);
+    }
     if (typeof window !== "undefined") {
       const targetUrl =
         page === "contact"
@@ -279,31 +297,27 @@ export default function App() {
   };
 
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const [introVisible, setIntroVisible] = useState(true);
-  const [introFading, setIntroFading] = useState(false);
-  const [gifLoaded, setGifLoaded] = useState(false);
-  const [gifDone, setGifDone] = useState(false);
-  const [heroVideoReady, setHeroVideoReady] = useState(false);
-  const [maxWaitElapsed, setMaxWaitElapsed] = useState(false);
 
   useEffect(() => {
-    if (!gifLoaded) return undefined;
-    const gifTimer = setTimeout(() => setGifDone(true), 5450);
-    const maxTimer = setTimeout(() => setMaxWaitElapsed(true), 6200);
+    if (!introVisible || !gifLoaded) return undefined;
+    const minDuration = introMode === "nav" ? 900 : 5450;
+    const maxDuration = introMode === "nav" ? 5500 : 6200;
+    const gifTimer = setTimeout(() => setGifDone(true), minDuration);
+    const maxTimer = setTimeout(() => setMaxWaitElapsed(true), maxDuration);
     return () => {
       clearTimeout(gifTimer);
       clearTimeout(maxTimer);
     };
-  }, [gifLoaded]);
+  }, [introVisible, gifLoaded, introMode]);
 
   useEffect(() => {
-    if (!gifDone) return undefined;
+    if (!introVisible || !gifDone) return undefined;
     const needsHeroVideo = activePage === "home";
     if (needsHeroVideo && !heroVideoReady && !maxWaitElapsed) return undefined;
     setIntroFading(true);
-    const hideTimer = setTimeout(() => setIntroVisible(false), 700);
+    const hideTimer = setTimeout(() => setIntroVisible(false), 600);
     return () => clearTimeout(hideTimer);
-  }, [gifDone, activePage, heroVideoReady, maxWaitElapsed]);
+  }, [introVisible, gifDone, activePage, heroVideoReady, maxWaitElapsed]);
 
   return (
     <div className="min-h-screen flex flex-col">

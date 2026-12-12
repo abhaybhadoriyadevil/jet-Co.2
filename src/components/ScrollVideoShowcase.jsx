@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import alsamaBloomGif from '../../assets/images/alsama_scent_bloom.gif';
+import alsamaStackedGif from '../../assets/images/alsama_scent_stacked.gif';
 
 export default function ScrollVideoShowcase({
   id,
@@ -205,7 +207,7 @@ export default function ScrollVideoShowcase({
         }`}
       >
         {!videoReady && (
-          <div className="absolute inset-0 z-[1] flex items-center justify-center bg-primary overflow-hidden">
+          <div className="absolute inset-0 z-[1] flex items-center justify-center bg-[#000C2C] px-4 overflow-hidden">
             {posterSrc ? (
               <img
                 src={posterSrc}
@@ -214,12 +216,18 @@ export default function ScrollVideoShowcase({
                 className="w-full h-full object-cover opacity-80"
               />
             ) : (
-              <div className="flex flex-col items-center gap-3 text-on-primary/70 animate-pulse">
-                <div className="w-8 h-8 rounded-full border border-on-primary/30 border-t-on-primary animate-spin" />
-                <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest">
-                  Loading Experience
-                </span>
-              </div>
+              <>
+                <img
+                  src={alsamaStackedGif}
+                  alt="ALSAMA Scent"
+                  className="md:hidden w-[72vw] max-w-[280px] h-auto object-contain select-none"
+                />
+                <img
+                  src={alsamaBloomGif}
+                  alt="ALSAMA Scent"
+                  className="hidden md:block w-[84vw] max-w-[460px] lg:max-w-[520px] h-auto object-contain select-none"
+                />
+              </>
             )}
           </div>
         )}

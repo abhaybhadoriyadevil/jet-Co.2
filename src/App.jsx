@@ -143,11 +143,13 @@ const BASE_PATH = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
-function getPageFromPathname(pathname) {
-  if (pathname.includes("/products/elite-tower-aroma-diffuser")) return "elite-tower";
-  if (pathname.endsWith("/products") || pathname.endsWith("/products/")) return "products";
-  if (pathname.includes("/contact")) return "contact";
-  if (pathname.includes("/about")) return "about";
+function getPageFromLocation() {
+  if (typeof window === "undefined") return "home";
+  const route = `${window.location.pathname}${window.location.hash}`;
+  if (route.includes("/products/elite-tower-aroma-diffuser")) return "elite-tower";
+  if (route.includes("/products")) return "products";
+  if (route.includes("/contact")) return "contact";
+  if (route.includes("/about")) return "about";
   return "home";
 }
 
@@ -158,16 +160,14 @@ export default function App() {
       : false,
   );
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [activePage, setActivePage] = useState(() =>
-    typeof window === "undefined" ? "home" : getPageFromPathname(window.location.pathname),
-  );
+  const [activePage, setActivePage] = useState(() => getPageFromLocation());
 
   const handleSelectProduct = (product) => {
     if (product?.id === "cat-a316" || product?.slug === "elite-tower-aroma-diffuser") {
       setSelectedProduct(null);
       setActivePage("elite-tower");
       if (typeof window !== "undefined") {
-        window.history.pushState({}, "", `${BASE_PATH}products/elite-tower-aroma-diffuser`);
+        window.history.pushState({}, "", `${BASE_PATH}#/products/elite-tower-aroma-diffuser`);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       return;
@@ -178,18 +178,19 @@ export default function App() {
   const handleNavigate = (page, hash) => {
     setActivePage(page);
     if (typeof window !== "undefined") {
-      const targetPath =
+      const targetUrl =
         page === "contact"
-          ? `${BASE_PATH}contact`
+          ? `${BASE_PATH}#/contact`
           : page === "about"
-            ? `${BASE_PATH}about`
+            ? `${BASE_PATH}#/about`
             : page === "products"
-              ? `${BASE_PATH}products`
+              ? `${BASE_PATH}#/products`
               : page === "elite-tower"
-                ? `${BASE_PATH}products/elite-tower-aroma-diffuser`
+                ? `${BASE_PATH}#/products/elite-tower-aroma-diffuser`
                 : BASE_PATH;
-      if (window.location.pathname !== targetPath) {
-        window.history.pushState({}, "", targetPath);
+      const currentUrl = `${window.location.pathname}${window.location.hash}`;
+      if (currentUrl !== targetUrl) {
+        window.history.pushState({}, "", targetUrl);
       }
     }
     if (page === "products" || page === "elite-tower" || page === "contact" || page === "about") {
@@ -211,11 +212,15 @@ export default function App() {
   };
 
   useEffect(() => {
-    const handlePopState = () => {
-      setActivePage(getPageFromPathname(window.location.pathname));
+    const syncPage = () => {
+      setActivePage(getPageFromLocation());
     };
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
+    window.addEventListener("popstate", syncPage);
+    window.addEventListener("hashchange", syncPage);
+    return () => {
+      window.removeEventListener("popstate", syncPage);
+      window.removeEventListener("hashchange", syncPage);
+    };
   }, []);
 
   useEffect(() => {

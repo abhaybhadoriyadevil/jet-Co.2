@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BOTANICAL_OILS } from '../data/catalog';
 
-export default function ProductModal({ product, onClose }) {
+export default function ProductModal({ product, onClose, onInquire }) {
   const [selectedOil, setSelectedOil] = useState(BOTANICAL_OILS[0]);
 
   if (!product) return null;
@@ -97,13 +97,19 @@ export default function ProductModal({ product, onClose }) {
           </div>
 
           <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-outline-variant">
-            <a
-              href="#contact"
-              onClick={onClose}
+            <button
+              type="button"
+              onClick={() => {
+                if (onInquire) {
+                  onInquire();
+                } else {
+                  onClose();
+                }
+              }}
               className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-gutter-lg py-2.5 sm:py-3 rounded-xs font-label text-xs sm:text-label-lg uppercase hover:bg-primary/90 transition-colors duration-state-change"
             >
               <span>Inquire With Concierge</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>

@@ -21,7 +21,7 @@ export default function Hero() {
   return (
     <section
       id="editorial-hero"
-      className="relative overflow-hidden bg-surface pt-28 pb-section-sm lg:pt-32 lg:pb-section-lg border-b border-outline-variant"
+      className="relative overflow-hidden bg-surface pt-20 pb-10 sm:pt-28 sm:pb-section-sm lg:pt-32 lg:pb-section-lg border-b border-outline-variant"
     >
       <svg
         className="pointer-events-none absolute -top-10 -left-16 w-72 h-72 text-secondary/30"
@@ -46,57 +46,57 @@ export default function Hero() {
         />
       </svg>
 
-      <div className="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        <div className="lg:col-span-6 flex flex-col gap-6 z-10">
-          <div className="flex items-center gap-3">
-            <span className="w-8 h-px bg-tertiary" aria-hidden="true" />
-            <span className="font-label text-label-sm uppercase text-on-surface-variant">
+      <div className="max-w-7xl mx-auto px-4 sm:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        <div className="lg:col-span-6 flex flex-col gap-4 sm:gap-6 z-10">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="w-6 sm:w-8 h-px bg-tertiary shrink-0" aria-hidden="true" />
+            <span className="font-label text-[10px] sm:text-label-sm uppercase text-on-surface-variant">
               Architectural Cold-Air Diffusion
             </span>
           </div>
 
-          <h1 className="font-display text-[26px] leading-[32px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance break-words">
+          <h1 className="font-display text-[24px] leading-[30px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance break-words">
             Transform Spaces Into Experiences.
           </h1>
 
-          <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-            Engineered like a precision instrument and composed like haute parfumerie. JET CO.
+          <p className="font-body text-xs leading-relaxed sm:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Engineered like a precision instrument and composed like haute parfumerie. Alsama Scent
             nebulizes pure botanical oils into an ultra-fine dry mist that suspends evenly through
             architectural interiors—without heat, water, or residue.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
             <a
               href="#products"
-              className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-xs font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2.5 sm:px-gutter-xl sm:py-gutter-md rounded-xs font-label text-[11px] sm:text-label-lg uppercase whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span>Explore Our Diffusers</span>
             </a>
 
             <a
               href="#showcase-3d"
-              className="inline-flex items-center justify-center gap-2 bg-transparent text-primary border border-primary/30 px-gutter-xl py-gutter-md rounded-xs font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center gap-2 bg-transparent text-primary border border-primary/30 px-4 py-2.5 sm:px-gutter-xl sm:py-gutter-md rounded-xs font-label text-[11px] sm:text-label-lg uppercase whitespace-nowrap transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span>Discover Our Technology</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 mt-2 border-t border-outline-variant max-w-lg">
-            <div className="flex flex-col gap-1">
-              <span className="font-mono text-mono-sm text-on-surface tabular-nums">28 dB</span>
-              <span className="font-label text-label-sm uppercase text-on-surface-variant">
+          <div className="grid grid-cols-3 gap-2 sm:gap-6 pt-4 sm:pt-6 mt-1 sm:mt-2 border-t border-outline-variant max-w-lg">
+            <div className="flex flex-col gap-0.5 sm:gap-1">
+              <span className="font-mono text-[11px] sm:text-mono-sm text-on-surface tabular-nums">28 dB</span>
+              <span className="font-label text-[9px] sm:text-label-sm uppercase text-on-surface-variant">
                 Whisper Quiet
               </span>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-mono text-mono-sm text-on-surface tabular-nums">400 m²</span>
-              <span className="font-label text-label-sm uppercase text-on-surface-variant">
+            <div className="flex flex-col gap-0.5 sm:gap-1">
+              <span className="font-mono text-[11px] sm:text-mono-sm text-on-surface tabular-nums">400 m²</span>
+              <span className="font-label text-[9px] sm:text-label-sm uppercase text-on-surface-variant">
                 Max Coverage
               </span>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-mono text-mono-sm text-on-surface tabular-nums">0% H₂O</span>
-              <span className="font-label text-label-sm uppercase text-on-surface-variant">
+            <div className="flex flex-col gap-0.5 sm:gap-1">
+              <span className="font-mono text-[11px] sm:text-mono-sm text-on-surface tabular-nums">0% H₂O</span>
+              <span className="font-label text-[9px] sm:text-label-sm uppercase text-on-surface-variant">
                 Pure Oil Mist
               </span>
             </div>
@@ -115,7 +115,7 @@ export default function Hero() {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={tiltStyle}
-            className="hero-3d-card relative w-full max-w-md bg-pure-white border border-outline-variant rounded-xs p-gutter-md shadow-sm overflow-hidden"
+            className="hero-3d-card relative w-full max-w-md bg-pure-white border border-outline-variant rounded-xs p-3 sm:p-gutter-md shadow-sm overflow-hidden"
           >
             <div
               className="hero-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-pure-white/40 z-10"
@@ -125,21 +125,23 @@ export default function Hero() {
             <div className="relative aspect-[3/4] overflow-hidden bg-surface-container/40">
               <img
                 src={HERO_IMAGE_URL}
-                alt="JET CO. rectangular brushed silver cold-air aroma diffuser surrounded by white magnolia blossoms and sage leaves"
+                alt="Alsama Scent rectangular brushed silver cold-air aroma diffuser surrounded by white magnolia blossoms and sage leaves"
                 className="w-full h-full object-cover"
               />
             </div>
 
-            <div className="pt-4 pb-1 px-1 flex items-center justify-between gap-4 border-t border-outline-variant mt-4">
-              <div className="flex flex-col">
-                <span className="font-label text-label-sm uppercase text-on-surface-variant">
+            <div className="pt-3 sm:pt-4 pb-0.5 sm:pb-1 px-0.5 sm:px-1 flex items-center justify-between gap-2 sm:gap-4 border-t border-outline-variant mt-3 sm:mt-4">
+              <div className="flex flex-col min-w-0">
+                <span className="font-label text-[9px] sm:text-label-sm uppercase text-on-surface-variant">
                   Flagship Edition
                 </span>
-                <span className="font-body text-title-md text-on-surface">
+                <span className="font-body text-sm sm:text-title-md text-on-surface truncate">
                   JET-01 Brushed Silver
                 </span>
               </div>
-              <span className="font-mono text-mono-sm text-on-surface-variant">SERIES 2026</span>
+              <span className="font-mono text-[10px] sm:text-mono-sm text-on-surface-variant shrink-0">
+                SERIES 2026
+              </span>
             </div>
           </div>
         </div>

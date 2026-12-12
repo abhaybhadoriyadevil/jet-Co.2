@@ -60,7 +60,7 @@ export default function AccountModal({ isOpen, onClose }) {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <span className="font-label text-label-sm uppercase text-on-surface-variant">
-              JET CO. Private Client
+              Alsama Scent Private Client
             </span>
             <h3 className="font-headline text-headline-md text-on-surface uppercase">
               Concierge Access

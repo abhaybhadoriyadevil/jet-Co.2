@@ -47,6 +47,7 @@ export default {
         'page-margin': '24px',
       },
       fontFamily: {
+        brand: ['"Roboto"', 'sans-serif'],
         display: ['"Cormorant Garamond"', 'sans-serif'],
         headline: ['"Cormorant Garamond"', 'sans-serif'],
         title: ['"Cormorant Garamond"', 'sans-serif'],

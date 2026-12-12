@@ -3,22 +3,19 @@ import Navbar from "./components/Navbar";
 import ScrollVideoShowcase from "./components/ScrollVideoShowcase";
 import Hero from "./components/Hero";
 import videoOneSrc from "../assets/1.mp4";
-import videoOneMobileSrc from "../assets/1_M.mp4";
 import videoTwoSrc from "../assets/2.mp4";
-import videoTwoMobileSrc from "../assets/2_M.mp4";
 import videoThreeSrc from "../assets/3.mp4";
-import videoThreeMobileSrc from "../assets/3_M.mp4";
 import videoSixSrc from "../assets/6.mp4";
+import alsamaBloomGif from "../assets/images/alsama_scent_bloom.gif";
+import alsamaStackedGif from "../assets/images/alsama_scent_stacked.gif";
 
-const FIRST_VIDEO_SEGMENTS = [{ src: videoOneSrc, startTime: 2 }];
-const FIRST_VIDEO_SEGMENTS_MOBILE = [{ src: videoOneMobileSrc, startTime: 2 }];
+const FIRST_VIDEO_SEGMENTS = [{ src: videoOneSrc, startTime: 0 }];
 
 const FIRST_VIDEO_CHAPTERS = [
   {
     range: [0, 0.34],
     eyebrow: "01 · Precision Monolith",
     title: "Sculpted Cold-Air Architecture",
-    subtitle: "Scroll down to rotate and inspect the diffuser in 3D space.",
   },
   {
     range: [0.34, 0.68],
@@ -62,24 +59,27 @@ const THIRD_VIDEO_CHAPTERS = [
 const THREE_MP4_CHAPTERS = [
   {
     range: [0, 0.34],
+    eyebrow: "01 · Solid Metal",
     title: "Crafted In Solid Metal",
     subtitle:
       "Scroll to inspect every chamfered edge and brushed surface in 3D.",
   },
   {
     range: [0.34, 0.68],
+    eyebrow: "02 · Curated Palette",
     title: "Three Signature Finishes",
     subtitle: "Brushed Silver, Ceramic Alabaster, and Anodized Obsidian.",
   },
   {
     range: [0.68, 1.01],
+    eyebrow: "03 · Pure Form",
     title: "Designed To Disappear",
     subtitle:
       "Minimalist architectural proportions tailored for refined interiors.",
   },
 ];
 
-const TWO_MP4_MOBILE_CHAPTERS = [
+const TWO_MP4_CHAPTERS = [
   {
     range: [0, 0.34],
     eyebrow: "01 · Signature Trio",
@@ -124,6 +124,9 @@ const SIX_MP4_CHAPTERS = [
 ];
 import Products from "./components/Products";
 import ProductsPage from "./components/ProductsPage";
+import EliteTowerPage from "./components/EliteTowerPage";
+import ContactPage from "./components/ContactPage";
+import AboutPage from "./components/AboutPage";
 import Experience from "./components/Experience";
 import Applications from "./components/Applications";
 import WhyChooseUs from "./components/WhyChooseUs";
@@ -133,6 +136,7 @@ import ProductModal from "./components/ProductModal";
 import CartDrawer from "./components/CartDrawer";
 import SearchModal from "./components/SearchModal";
 import AccountModal from "./components/AccountModal";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { BOTANICAL_OILS } from "./data/catalog";
 
 export default function App() {
@@ -142,11 +146,50 @@ export default function App() {
       : false,
   );
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [activePage, setActivePage] = useState("home");
+  const [activePage, setActivePage] = useState(() => {
+    if (typeof window === "undefined") return "home";
+    if (window.location.pathname.includes("/products/elite-tower-aroma-diffuser")) {
+      return "elite-tower";
+    }
+    if (window.location.pathname.includes("/contact")) {
+      return "contact";
+    }
+    if (window.location.pathname.includes("/about")) {
+      return "about";
+    }
+    return "home";
+  });
+
+  const handleSelectProduct = (product) => {
+    if (product?.id === "cat-a316" || product?.slug === "elite-tower-aroma-diffuser") {
+      setSelectedProduct(null);
+      setActivePage("elite-tower");
+      if (typeof window !== "undefined") {
+        window.history.pushState({}, "", "/products/elite-tower-aroma-diffuser");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+    setSelectedProduct(product);
+  };
 
   const handleNavigate = (page, hash) => {
     setActivePage(page);
-    if (page === "products") {
+    if (typeof window !== "undefined") {
+      if (page === "contact" && window.location.pathname !== "/contact") {
+        window.history.pushState({}, "", "/contact");
+      } else if (page === "about" && window.location.pathname !== "/about") {
+        window.history.pushState({}, "", "/about");
+      } else if (
+        page !== "elite-tower" &&
+        page !== "contact" &&
+        page !== "about" &&
+        window.location.pathname !== "/"
+      ) {
+        window.history.pushState({}, "", "/");
+      }
+    }
+    if (page === "products" || page === "elite-tower" || page === "contact" || page === "about") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -163,6 +206,22 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      if (window.location.pathname.includes("/products/elite-tower-aroma-diffuser")) {
+        setActivePage("elite-tower");
+      } else if (window.location.pathname.includes("/contact")) {
+        setActivePage("contact");
+      } else if (window.location.pathname.includes("/about")) {
+        setActivePage("about");
+      } else {
+        setActivePage("home");
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -220,9 +279,55 @@ export default function App() {
   };
 
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const [introVisible, setIntroVisible] = useState(true);
+  const [introFading, setIntroFading] = useState(false);
+  const [gifLoaded, setGifLoaded] = useState(false);
+  const [gifDone, setGifDone] = useState(false);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const [maxWaitElapsed, setMaxWaitElapsed] = useState(false);
+
+  useEffect(() => {
+    if (!gifLoaded) return undefined;
+    const gifTimer = setTimeout(() => setGifDone(true), 5600);
+    const maxTimer = setTimeout(() => setMaxWaitElapsed(true), 9000);
+    return () => {
+      clearTimeout(gifTimer);
+      clearTimeout(maxTimer);
+    };
+  }, [gifLoaded]);
+
+  useEffect(() => {
+    if (!gifDone) return undefined;
+    if (!heroVideoReady && !maxWaitElapsed) return undefined;
+    setIntroFading(true);
+    const hideTimer = setTimeout(() => setIntroVisible(false), 700);
+    return () => clearTimeout(hideTimer);
+  }, [gifDone, heroVideoReady, maxWaitElapsed]);
 
   return (
     <div className="min-h-screen flex flex-col">
+      {introVisible && (
+        <div
+          className={`fixed inset-0 z-[100] flex items-center justify-center px-4 transition-opacity duration-700 ease-out ${
+            isMobile ? "bg-[#000C2A]" : "bg-[#000C2C]"
+          } ${
+            introFading ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <img
+            src={isMobile ? alsamaStackedGif : alsamaBloomGif}
+            alt="ALSAMA Scent"
+            onLoad={() => setGifLoaded(true)}
+            onError={() => setGifLoaded(true)}
+            className={`h-auto object-contain select-none ${
+              isMobile
+                ? "w-[72vw] max-w-[280px]"
+                : "w-[84vw] max-w-[460px] md:max-w-[520px]"
+            }`}
+          />
+        </div>
+      )}
+
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -233,9 +338,24 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {activePage === "products" ? (
+        {activePage === "about" ? (
+          <AboutPage
+            onExploreProducts={() => handleNavigate("products")}
+            onContactUs={() => handleNavigate("contact")}
+          />
+        ) : activePage === "contact" ? (
+          <ContactPage onBackHome={() => handleNavigate("home")} />
+        ) : activePage === "elite-tower" ? (
+          <EliteTowerPage
+            onBackToProducts={() => handleNavigate("products")}
+            onNavigateContact={() => {
+              const el = document.querySelector("#contact");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
+        ) : activePage === "products" ? (
           <ProductsPage
-            onSelectProduct={setSelectedProduct}
+            onSelectProduct={handleSelectProduct}
             onBackHome={() => handleNavigate("home")}
           />
         ) : (
@@ -243,28 +363,24 @@ export default function App() {
             <ScrollVideoShowcase
               id="home"
               ariaLabel="Interactive 3D Diffuser Showcase"
-              segments={
-                isMobile ? FIRST_VIDEO_SEGMENTS_MOBILE : FIRST_VIDEO_SEGMENTS
-              }
+              segments={FIRST_VIDEO_SEGMENTS}
               chapters={FIRST_VIDEO_CHAPTERS}
-              trackHeightClass="h-[300vh]"
-              smoothing={0.09}
-              finishAt={0.88}
-              mobileBgClass="bg-[#364447]"
-              mobileEdgeColor="#364447"
+              trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
+              smoothing={isMobile ? 0.06 : 0.08}
+              finishAt={0.96}
+              eager
+              onReady={() => setHeroVideoReady(true)}
               showScrollPrompt
             />
             <Hero />
             <ScrollVideoShowcase
               id="collection-3d"
               ariaLabel="Interactive 3D Signature Finishes Showcase"
-              videoSrc={isMobile ? videoThreeMobileSrc : videoThreeSrc}
+              videoSrc={videoThreeSrc}
               chapters={THREE_MP4_CHAPTERS}
-              trackHeightClass="h-[400vh]"
-              smoothing={0.09}
-              finishAt={0.94}
-              mobileContain
-              mobileBgClass="bg-[#C9CBBC]"
+              trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
+              smoothing={isMobile ? 0.06 : 0.08}
+              finishAt={0.96}
             />
             <Products
               onSelectProduct={setSelectedProduct}
@@ -273,11 +389,11 @@ export default function App() {
             <ScrollVideoShowcase
               id="showcase-3d"
               ariaLabel="Interactive 3D Mist & Engineering Showcase"
-              videoSrc={isMobile ? videoTwoMobileSrc : videoTwoSrc}
-              chapters={isMobile ? TWO_MP4_MOBILE_CHAPTERS : undefined}
+              videoSrc={videoTwoSrc}
+              chapters={TWO_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
               smoothing={isMobile ? 0.06 : 0.08}
-              finishAt={0.95}
+              finishAt={0.96}
             />
             <Experience />
             <ScrollVideoShowcase
@@ -285,9 +401,9 @@ export default function App() {
               ariaLabel="Interactive 3D Atmospheric Diffusion Showcase"
               videoSrc={videoSixSrc}
               chapters={SIX_MP4_CHAPTERS}
-              trackHeightClass="h-[360vh]"
-              smoothing={0.14}
-              finishAt={0.82}
+              trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
+              smoothing={isMobile ? 0.06 : 0.08}
+              finishAt={0.96}
               blurWatermark
             />
             <Applications />
@@ -297,11 +413,15 @@ export default function App() {
         )}
       </main>
 
-      <Footer onSelectProduct={setSelectedProduct} />
+      <Footer onNavigate={handleNavigate} />
 
       <ProductModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
+        onInquire={() => {
+          setSelectedProduct(null);
+          handleNavigate("contact");
+        }}
         onAddToCart={handleAddToCart}
       />
 
@@ -324,6 +444,8 @@ export default function App() {
         isOpen={accountOpen}
         onClose={() => setAccountOpen(false)}
       />
+
+      <WhatsAppButton />
     </div>
   );
 }

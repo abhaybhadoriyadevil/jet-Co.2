@@ -1,16 +1,33 @@
-import { LOGO_URL, PRODUCTS } from '../data/catalog';
+import { LOGO_URL } from '../data/catalog';
 
-export default function Footer({ onSelectProduct }) {
+const FOOTER_NAV_LINKS = [
+  { label: 'Home', href: '#home', page: 'home' },
+  { label: 'Products', href: '#products', page: 'products' },
+  { label: 'About Us', href: '#experience', page: 'about' },
+  { label: 'Contact', href: '#contact', page: 'contact' },
+];
+
+export default function Footer({ onNavigate }) {
+  const handleNavClick = (e, item) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    if (item.page === 'products' || item.page === 'contact' || item.page === 'about') {
+      onNavigate(item.page);
+    } else {
+      onNavigate('home', item.href);
+    }
+  };
 
   return (
-    <footer id="contact" className="bg-pure-white pt-8 md:pt-section-sm pb-6 md:pb-10">
+    <footer id="contact" className="bg-pure-white pt-6 md:pt-section-sm pb-5 md:pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-4 gap-y-6 md:gap-10 pb-8 md:pb-12 border-b border-outline-variant">
-          <div className="col-span-2 md:col-span-4 flex flex-col gap-2.5 md:gap-4">
-            <div className="flex items-center gap-2">
-              <img src={LOGO_URL} alt="JET CO. emblem" className="w-7 h-7 md:w-8 md:h-8 object-contain" />
-              <span className="font-headline text-title-md md:text-title-lg tracking-widest uppercase text-on-surface">
-                JET CO.
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-4 gap-y-5 md:gap-10 pb-6 md:pb-12 border-b border-outline-variant">
+          <div className="col-span-2 md:col-span-5 flex flex-col gap-2 md:gap-4">
+            <div className="flex items-center gap-2.5 md:gap-3">
+              <img src={LOGO_URL} alt="Alsama Scent emblem" className="w-9 h-9 md:w-12 md:h-12 object-contain shrink-0" />
+              <span className="font-brand text-lg md:text-2xl tracking-wide text-on-surface inline-flex items-baseline gap-1.5">
+                <span className="font-black uppercase">ALSAMA</span>
+                <span className="font-thin">Scent</span>
               </span>
             </div>
             <p className="font-body text-xs leading-relaxed md:text-body-md text-on-surface-variant max-w-xs">
@@ -53,46 +70,20 @@ export default function Footer({ onSelectProduct }) {
             </div>
           </div>
 
-          <div className="col-span-1 md:col-span-2 flex flex-col gap-2 md:gap-3">
-            <span className="font-label text-[11px] md:text-label-sm uppercase text-on-surface">Navigation</span>
-            <a
-              href="#home"
-              className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-            >
-              Home
-            </a>
-            <a
-              href="#products"
-              className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-            >
-              Products
-            </a>
-            <a
-              href="#applications"
-              className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-            >
-              Applications
-            </a>
-          </div>
-
-          <div className="col-span-1 md:col-span-2 flex flex-col gap-2 md:gap-3">
-            <span className="font-label text-[11px] md:text-label-sm uppercase text-on-surface">Collection</span>
-            {PRODUCTS.map((product) => (
-              <button
-                key={product.id}
-                type="button"
-                onClick={() => onSelectProduct(product)}
-                className="text-left font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-              >
-                {product.name}
-              </button>
-            ))}
-            <a
-              href="#experience"
-              className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-            >
-              Botanical Oils
-            </a>
+          <div className="col-span-2 md:col-span-3 flex flex-col gap-2 md:gap-3">
+            <span className="font-label text-[10px] md:text-label-sm uppercase text-on-surface">Navigation</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 md:flex-col md:items-start md:gap-3">
+              {FOOTER_NAV_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="col-span-2 md:col-span-4 flex flex-col gap-2.5 md:gap-4">
@@ -118,36 +109,24 @@ export default function Footer({ onSelectProduct }) {
                 <span className="font-mono text-[11px] md:text-mono-sm">+91 22 4890 5412</span>
               </a>
               <a
-                href="mailto:concierge@jetco.in"
-                className="flex items-center gap-2 hover:text-on-surface transition-colors"
+                href="mailto:concierge@alsamascent.com"
+                className="flex items-center gap-2 hover:text-on-surface transition-colors min-w-0"
               >
                 <span className="material-symbols-outlined text-base md:text-title-md text-on-surface shrink-0" aria-hidden="true">
                   mail
                 </span>
-                <span>concierge@jetco.in</span>
+                <span className="text-[11px] sm:text-xs md:text-body-md whitespace-nowrap">
+                  concierge@alsamascent.com
+                </span>
               </a>
             </div>
           </div>
         </div>
 
-        <div className="pt-5 md:pt-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 md:gap-4">
-          <span className="font-body text-xs md:text-body-md text-on-surface-variant">
-            © 2026 JET CO. All rights reserved.
+        <div className="pt-4 md:pt-8 flex items-center justify-center text-center">
+          <span className="font-body text-[10px] sm:text-xs md:text-body-md text-on-surface-variant whitespace-nowrap">
+            © 2026 ALSAMA Scent. All rights reserved.
           </span>
-          <div className="flex items-center gap-5 md:gap-6">
-            <a
-              href="#contact"
-              className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#contact"
-              className="font-body text-xs md:text-body-md text-on-surface-variant hover:text-on-surface"
-            >
-              Terms of Service
-            </a>
-          </div>
         </div>
       </div>
     </footer>

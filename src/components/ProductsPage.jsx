@@ -1,38 +1,27 @@
 import { useState } from "react";
 import { CATALOG_PRODUCTS, PRODUCT_CATEGORIES } from "../data/catalog";
-import bannerHome from "../../assets/images/Banner.png";
 import bannerCommercial from "../../assets/images/banner 2.png";
-import bannerCar from "../../assets/images/banner 3.png";
 import bannerOils from "../../assets/images/banner 4.png";
+import commercialCategoryImg from "../../assets/Aroma Diffusers & Scent Systems _ Chiyang/imgi_6_A316_(1).png";
+import oilsCategoryImg from "../../assets/Aroma Diffusers & Scent Systems _ Chiyang/Amber Lavender Essential Oil Bottle.png";
+
+const CATEGORY_THUMBNAILS = {
+  commercial: commercialCategoryImg,
+  oils: oilsCategoryImg,
+};
 
 const CATEGORY_BANNERS = {
-  home: {
-    image: bannerHome,
-    alt: "JET CO. Home Aroma Diffusers Collection",
-    eyebrow: "Residential Collection",
-    title: "Home Aroma Diffusers",
-    subtitle:
-      "Quiet cold-air diffusion crafted for serene living rooms, bedrooms, and private suites.",
-  },
   commercial: {
     image: bannerCommercial,
-    alt: "JET CO. Commercial HVAC Diffusers Collection",
+    alt: "Alsama Scent Commercial HVAC Diffusers Collection",
     eyebrow: "Architectural & HVAC",
     title: "Commercial Scent Systems",
     subtitle:
       "High-output multi-zone diffusion engineered for hotels, galleries, and flagship retail.",
   },
-  car: {
-    image: bannerCar,
-    alt: "JET CO. Car & Portable Diffusers Collection",
-    eyebrow: "On-The-Go Luxury",
-    title: "Car & Portable Diffusers",
-    subtitle:
-      "Cordless waterless micro-nebulizers built for luxury cabins, travel, and compact spaces.",
-  },
   oils: {
     image: bannerOils,
-    alt: "JET CO. Fragrance & Botanical Oils Collection",
+    alt: "Alsama Scent Fragrance & Botanical Oils Collection",
     eyebrow: "Pure Botanicals",
     title: "Fragrance & Essential Oils",
     subtitle:
@@ -72,7 +61,7 @@ function ProductCard({ product, onSelectProduct }) {
             src={product.hoverImage}
             alt={`${product.name} lifestyle poster`}
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-contain opacity-0 scale-105 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
           />
         )}
       </div>
@@ -138,7 +127,7 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
   }));
 
   const activeBanner =
-    CATEGORY_BANNERS[activeCategory] || CATEGORY_BANNERS.home;
+    CATEGORY_BANNERS[activeCategory] || CATEGORY_BANNERS.commercial;
 
   return (
     <section className="pt-20 sm:pt-28 pb-section-sm lg:pb-section-lg bg-surface min-h-screen border-b border-outline-variant">
@@ -158,12 +147,12 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
             <span>Back to Home</span>
           </button>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-2 max-w-2xl">
-              <span className="font-label text-[11px] sm:text-label-sm uppercase text-on-surface-variant">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+            <div className="flex flex-col gap-1.5 sm:gap-2 max-w-2xl">
+              <span className="font-label text-[10px] sm:text-label-sm uppercase text-on-surface-variant">
                 Complete Product Catalog
               </span>
-              <h1 className="font-display text-[28px] leading-[34px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase break-words">
+              <h1 className="font-display text-[22px] leading-[28px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase break-words">
                 Architectural Diffusers &amp; Oils.
               </h1>
             </div>
@@ -177,10 +166,12 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
           <div
             role="tablist"
             aria-label="Product categories"
-            className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap items-end sm:justify-start gap-4 sm:gap-10 w-full py-2"
           >
             {PRODUCT_CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat.id;
+              const thumb = CATEGORY_THUMBNAILS[cat.id];
+              const isCommercial = cat.id === "commercial";
               return (
                 <button
                   key={cat.id}
@@ -188,13 +179,33 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`shrink-0 inline-flex items-center px-3.5 py-2 rounded-xs font-label text-[11px] sm:text-label-sm uppercase transition-colors ${
+                  className={`group flex flex-col items-center justify-end gap-2 sm:gap-3 px-1 sm:px-0 py-2 transition-colors duration-200 bg-transparent ${
                     isActive
-                      ? "bg-primary text-on-primary"
-                      : "bg-pure-white text-on-surface border border-outline-variant hover:border-primary/50"
+                      ? "text-on-surface"
+                      : "text-on-surface-variant hover:text-on-surface"
                   }`}
                 >
-                  <span>{cat.label}</span>
+                  {thumb && (
+                    <div className="h-24 sm:h-32 flex items-end justify-center overflow-hidden">
+                      <img
+                        src={thumb}
+                        alt=""
+                        aria-hidden="true"
+                        className={`object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 ${
+                          isCommercial
+                            ? "h-24 w-20 sm:h-32 sm:w-28"
+                            : "h-16 w-16 sm:h-24 sm:w-24"
+                        }`}
+                      />
+                    </div>
+                  )}
+                  <span
+                    className={`font-label text-[11px] sm:text-label-lg uppercase text-center leading-tight pb-1 border-b-2 transition-colors ${
+                      isActive ? "border-primary text-on-surface" : "border-transparent"
+                    }`}
+                  >
+                    {cat.label}
+                  </span>
                 </button>
               );
             })}
@@ -208,17 +219,17 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
               className="w-full h-44 sm:h-64 md:h-80 lg:h-[420px] object-cover object-center block"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/45 to-primary/15"
+              className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/45 to-primary/15"
               aria-hidden="true"
             />
-            <div className="absolute inset-0 flex flex-col justify-end sm:justify-center p-4 sm:p-8 lg:p-10 max-w-xl text-on-primary">
-              <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-on-primary/85">
+            <div className="hidden sm:flex absolute inset-0 flex-col justify-center p-8 lg:p-10 max-w-xl text-on-primary">
+              <span className="font-label text-label-sm uppercase tracking-widest text-on-primary/85">
                 {activeBanner.eyebrow}
               </span>
-              <h2 className="mt-1 font-headline text-xl sm:text-headline-md lg:text-headline-lg uppercase text-on-primary">
+              <h2 className="mt-1 font-headline text-headline-md lg:text-headline-lg uppercase text-on-primary">
                 {activeBanner.title}
               </h2>
-              <p className="mt-1 sm:mt-2 font-body text-xs sm:text-body-md text-on-primary/85 text-pretty line-clamp-2 sm:line-clamp-none">
+              <p className="mt-2 font-body text-body-md text-on-primary/85 text-pretty">
                 {activeBanner.subtitle}
               </p>
             </div>
@@ -228,8 +239,8 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
         <div className="pt-8 sm:pt-12 flex flex-col gap-10 sm:gap-14">
           {categorySections.map((section) => (
             <div key={section.id} className="flex flex-col gap-4 sm:gap-6">
-              <div className="border-b border-outline-variant pb-2.5 sm:pb-3">
-                <h2 className="font-headline text-xl sm:text-headline-md text-on-surface uppercase">
+              <div className="border-b border-outline-variant pb-2 sm:pb-3">
+                <h2 className="font-headline text-lg sm:text-headline-md text-on-surface uppercase break-words">
                   {section.label}
                 </h2>
               </div>

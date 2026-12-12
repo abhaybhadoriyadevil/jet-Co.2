@@ -15,6 +15,9 @@ export default function ScrollVideoShowcase({
   mobileBgClass = '',
   mobileEdgeColor = '',
   blurWatermark = false,
+  eager = false,
+  posterSrc = '',
+  onReady,
 }) {
   const normalizedSegments = useMemo(
     () =>
@@ -32,6 +35,28 @@ export default function ScrollVideoShowcase({
 
   const [progress, setProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [shouldPreload, setShouldPreload] = useState(eager);
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    if (eager || shouldPreload) return undefined;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldPreload(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldPreload(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '1200px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [eager, shouldPreload]);
 
   useEffect(() => {
     durationsRef.current = normalizedSegments.map(() => 0);
@@ -52,6 +77,10 @@ export default function ScrollVideoShowcase({
         if (Math.abs(video.currentTime - initialTime) > 0.05) {
           video.currentTime = initialTime;
         }
+        if (idx === 0) {
+          setVideoReady(true);
+          if (onReady) onReady();
+        }
       };
 
       video.addEventListener('loadedmetadata', handleLoadedMetadata);
@@ -64,25 +93,13 @@ export default function ScrollVideoShowcase({
         handleLoadedData();
       }
 
-      const activeChapter =
-    chapters && chapters.length > 0
-      ? chapters.find((c) => progress >= c.range[0] && progress < c.range[1]) ||
-        chapters[chapters.length - 1]
-      : null;
-
-  return () => {
+      return () => {
         video.removeEventListener('loadedmetadata', handleLoadedMetadata);
         video.removeEventListener('loadeddata', handleLoadedData);
       };
     });
 
-    const activeChapter =
-    chapters && chapters.length > 0
-      ? chapters.find((c) => progress >= c.range[0] && progress < c.range[1]) ||
-        chapters[chapters.length - 1]
-      : null;
-
-  return () => cleanups.forEach((fn) => fn());
+    return () => cleanups.forEach((fn) => fn());
   }, [normalizedSegments]);
 
   useEffect(() => {
@@ -154,13 +171,7 @@ export default function ScrollVideoShowcase({
 
     rafId = requestAnimationFrame(tick);
 
-    const activeChapter =
-    chapters && chapters.length > 0
-      ? chapters.find((c) => progress >= c.range[0] && progress < c.range[1]) ||
-        chapters[chapters.length - 1]
-      : null;
-
-  return () => {
+    return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', updateTargetFromScroll);
       window.removeEventListener('resize', updateTargetFromScroll);
@@ -193,6 +204,26 @@ export default function ScrollVideoShowcase({
           fitBelowNavbar ? 'top-20 h-[calc(100vh-5rem)]' : 'top-0 h-screen'
         }`}
       >
+        {!videoReady && (
+          <div className="absolute inset-0 z-[1] flex items-center justify-center bg-primary overflow-hidden">
+            {posterSrc ? (
+              <img
+                src={posterSrc}
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover opacity-80"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-3 text-on-primary/70 animate-pulse">
+                <div className="w-8 h-8 rounded-full border border-on-primary/30 border-t-on-primary animate-spin" />
+                <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest">
+                  Loading Experience
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
         {normalizedSegments.map((seg, idx) => (
           <video
             key={seg.src}
@@ -200,14 +231,15 @@ export default function ScrollVideoShowcase({
               videoRefs.current[idx] = el;
             }}
             src={seg.src}
+            poster={posterSrc || undefined}
             muted
             playsInline
-            preload="auto"
-            className={`absolute inset-0 w-full h-full ${
+            preload={shouldPreload ? 'auto' : 'metadata'}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
               mobileContain ? 'object-contain md:object-cover' : 'object-cover'
             } transform-gpu ${
               fitBelowNavbar ? 'object-top' : 'object-center'
-            } ${idx === activeIndex ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`}
+            } ${idx === activeIndex && videoReady ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`}
           />
         ))}
 
@@ -260,21 +292,23 @@ export default function ScrollVideoShowcase({
                 {activeChapter.eyebrow && (
                   <div className="chapter-eyebrow-enter flex items-center gap-2.5">
                     <span className="w-6 h-px bg-tertiary" aria-hidden="true" />
-                    <span className="font-label text-[11px] sm:text-label-sm uppercase tracking-widest text-on-primary/85">
+                    <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-on-primary/85">
                       {activeChapter.eyebrow}
                     </span>
                   </div>
                 )}
 
-                <h2 className="chapter-title-enter font-display text-[26px] leading-[32px] sm:text-display-lg-mobile lg:text-display-lg uppercase text-on-primary text-balance break-words">
+                <h2 className="chapter-title-enter font-display text-[22px] leading-[28px] sm:text-display-lg-mobile lg:text-display-lg uppercase text-on-primary text-balance break-words">
                   {activeChapter.title}
                 </h2>
 
-                <p className="chapter-subtitle-enter font-body text-sm sm:text-body-lg text-on-primary/85 max-w-md text-pretty">
-                  {activeChapter.subtitle}
-                </p>
+                {activeChapter.subtitle && (
+                  <p className="chapter-subtitle-enter font-body text-xs sm:text-body-lg text-on-primary/85 max-w-md text-pretty">
+                    {activeChapter.subtitle}
+                  </p>
+                )}
 
-                <div className="md:hidden mt-1 w-28 h-[2px] bg-pure-white/20 overflow-hidden rounded-full">
+                <div className="mt-1 w-28 sm:w-36 h-[2px] bg-pure-white/20 overflow-hidden rounded-full">
                   <div
                     className="h-full bg-pure-white transition-[width] duration-75"
                     style={{ width: `${Math.round(progress * 100)}%` }}

@@ -17,6 +17,10 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
     setMobileOpen(false);
     if (item.href === '#products') {
       onNavigate('products');
+    } else if (item.href === '#experience') {
+      onNavigate('about');
+    } else if (item.href === '#contact') {
+      onNavigate('contact');
     } else {
       onNavigate('home', item.href);
     }
@@ -26,12 +30,15 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
     <header
       id="site-header"
       className={`fixed top-0 inset-x-0 z-50 text-on-primary transition-colors duration-state-change ease-state-change ${
-        activePage === 'products'
+        activePage === 'products' ||
+        activePage === 'elite-tower' ||
+        activePage === 'contact' ||
+        activePage === 'about'
           ? 'bg-primary/95 backdrop-blur-md border-b border-pure-white/10'
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-page-margin h-14 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-page-margin h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
         <a
           href="#home"
           onClick={(e) => {
@@ -41,15 +48,16 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
               onNavigate('home', '#home');
             }
           }}
-          className="flex items-center gap-2 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+          className="min-w-0 flex items-center gap-2 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
         >
           <img
             src={LOGO_URL}
-            alt="JET CO. emblem"
-            className="w-7 h-7 object-contain"
+            alt="Alsama Scent emblem"
+            className="w-8 h-8 sm:w-11 sm:h-11 object-contain shrink-0"
           />
-          <span className="font-headline text-title-md tracking-widest uppercase text-on-primary">
-            JET CO.
+          <span className="font-brand text-base sm:text-xl tracking-wide text-on-primary inline-flex items-baseline gap-1 sm:gap-1.5 truncate">
+            <span className="font-black uppercase">ALSAMA</span>
+            <span className="font-thin">Scent</span>
           </span>
         </a>
 
@@ -80,7 +88,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-on-primary hover:bg-pure-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-primary hover:bg-pure-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pure-white"
           >
             <span className="material-symbols-outlined text-title-md">
               {mobileOpen ? 'close' : 'menu'}
@@ -105,7 +113,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
             <a
               href="#products"
               onClick={(e) => handleLinkClick(e, { href: '#products' })}
-              className="mt-2 inline-flex items-center justify-center bg-pure-white text-primary px-gutter-lg py-gutter-md rounded-xs font-label text-label-lg uppercase"
+              className="mt-1 self-start inline-flex items-center justify-center bg-pure-white text-primary px-4 py-2 rounded-xs font-label text-[11px] tracking-wider uppercase whitespace-nowrap hover:bg-primary-container transition-colors"
             >
               <span>Explore Diffusers</span>
             </a>

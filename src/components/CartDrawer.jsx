@@ -39,7 +39,7 @@ export default function CartDrawer({
         <div className="px-gutter-lg py-5 border-b border-outline-variant flex items-center justify-between">
           <div className="flex flex-col">
             <span className="font-label text-label-sm uppercase text-on-surface-variant">
-              JET CO. Concierge
+              Alsama Scent Concierge
             </span>
             <h2 className="font-title text-title-lg text-on-surface">Your Bag</h2>
           </div>
@@ -63,7 +63,7 @@ export default function CartDrawer({
                 Order Reserved
               </h3>
               <p className="font-body text-body-md text-on-surface-variant max-w-xs">
-                Thank you for choosing JET CO. Our olfactory concierge will confirm dispatch details
+                Thank you for choosing Alsama Scent. Our olfactory concierge will confirm dispatch details
                 shortly.
               </p>
               <button

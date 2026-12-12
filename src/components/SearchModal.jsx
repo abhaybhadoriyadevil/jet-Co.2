@@ -22,7 +22,7 @@ export default function SearchModal({ isOpen, onClose, onSelectProduct }) {
       className="fixed inset-0 z-50 flex items-start justify-center bg-primary/40 backdrop-blur-sm pt-20 p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Search JET CO."
+      aria-label="Search Alsama Scent"
       onClick={onClose}
     >
       <div

@@ -178,6 +178,7 @@ export default function App() {
   const [introVisible, setIntroVisible] = useState(true);
   const [introFading, setIntroFading] = useState(false);
   const [introMode, setIntroMode] = useState("initial");
+  const [gifCycle, setGifCycle] = useState(0);
   const [gifLoaded, setGifLoaded] = useState(false);
   const [gifDone, setGifDone] = useState(false);
   const [heroVideoReady, setHeroVideoReady] = useState(false);
@@ -190,7 +191,8 @@ export default function App() {
       setHeroVideoReady(false);
       setMaxWaitElapsed(false);
       setGifDone(false);
-      setGifLoaded(true);
+      setGifLoaded(false);
+      setGifCycle((c) => c + 1);
       setIntroMode("nav");
       setIntroFading(false);
       setIntroVisible(true);
@@ -330,7 +332,8 @@ export default function App() {
           }`}
         >
           <img
-            src={isMobile ? alsamaStackedGif : alsamaBloomGif}
+            key={gifCycle}
+            src={`${isMobile ? alsamaStackedGif : alsamaBloomGif}?cycle=${gifCycle}`}
             alt="ALSAMA Scent"
             onLoad={() => setGifLoaded(true)}
             onError={() => setGifLoaded(true)}

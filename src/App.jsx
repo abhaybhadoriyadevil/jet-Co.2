@@ -288,8 +288,8 @@ export default function App() {
 
   useEffect(() => {
     if (!gifLoaded) return undefined;
-    const gifTimer = setTimeout(() => setGifDone(true), 5600);
-    const maxTimer = setTimeout(() => setMaxWaitElapsed(true), 9000);
+    const gifTimer = setTimeout(() => setGifDone(true), 5450);
+    const maxTimer = setTimeout(() => setMaxWaitElapsed(true), 6200);
     return () => {
       clearTimeout(gifTimer);
       clearTimeout(maxTimer);
@@ -298,11 +298,12 @@ export default function App() {
 
   useEffect(() => {
     if (!gifDone) return undefined;
-    if (!heroVideoReady && !maxWaitElapsed) return undefined;
+    const needsHeroVideo = activePage === "home";
+    if (needsHeroVideo && !heroVideoReady && !maxWaitElapsed) return undefined;
     setIntroFading(true);
     const hideTimer = setTimeout(() => setIntroVisible(false), 700);
     return () => clearTimeout(hideTimer);
-  }, [gifDone, heroVideoReady, maxWaitElapsed]);
+  }, [gifDone, activePage, heroVideoReady, maxWaitElapsed]);
 
   return (
     <div className="min-h-screen flex flex-col">

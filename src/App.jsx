@@ -393,7 +393,7 @@ export default function App() {
               padLength={activePadLen}
               chapters={FIRST_VIDEO_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.08 : 0.1}
+              smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
               eager
               onReady={() => setHeroVideoReady(true)}
@@ -410,7 +410,7 @@ export default function App() {
               padLength={activePadLen}
               chapters={THREE_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.08 : 0.1}
+              smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
             />
             <Products
@@ -427,7 +427,7 @@ export default function App() {
               padLength={activePadLen}
               chapters={TWO_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.08 : 0.1}
+              smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
             />
             <Experience />
@@ -441,7 +441,7 @@ export default function App() {
               padLength={activePadLen}
               chapters={SIX_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.08 : 0.1}
+              smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
               blurWatermark
             />

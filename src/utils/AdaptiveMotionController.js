@@ -1,11 +1,11 @@
 /**
  * Adaptive scroll-to-animation motion controller.
  * Separates raw scroll progress, target progress (with completion buffer),
- * and displayed progress with delta-time easing, scroll velocity measurement,
- * adaptive acceleration/deceleration, and rapid direction reversal support.
+ * and displayed progress with tight scroll tracking and fast stop-settle
+ * (eliminating 1-2 frame drift after the user stops scrolling).
  */
 export class AdaptiveMotionController {
-  constructor({ baseSmoothing = 0.1, finishAt = 0.92, minVel = 0.55, maxVel = 1.6 } = {}) {
+  constructor({ baseSmoothing = 0.24, finishAt = 0.94, minVel = 0.9, maxVel = 2.8 } = {}) {
     this.baseSmoothing = baseSmoothing;
     this.finishAt = finishAt;
     this.minVel = minVel;
@@ -26,9 +26,8 @@ export class AdaptiveMotionController {
     const dtSec = this.lastRawTimeMs > 0 ? Math.max(0.004, (now - this.lastRawTimeMs) / 1000) : 0.016;
     const rawDelta = rawProgress - this.lastRawProgress;
 
-    // Instantaneous scroll velocity smoothed lightly to avoid noisy spikes.
     const instantVel = Math.abs(rawDelta) / dtSec;
-    this.scrollVelocity = this.scrollVelocity * 0.65 + instantVel * 0.35;
+    this.scrollVelocity = this.scrollVelocity * 0.55 + instantVel * 0.45;
 
     this.lastRawProgress = rawProgress;
     this.lastRawTimeMs = now;
@@ -51,35 +50,38 @@ export class AdaptiveMotionController {
       return this.displayedProgress;
     }
 
-    // Decay scroll velocity when user stops scrolling.
-    if (performance.now() - this.lastScrollEventMs > 60) {
-      this.scrollVelocity *= Math.exp(-8 * dtSec);
+    const idleMs = this.lastScrollEventMs > 0 ? performance.now() - this.lastScrollEventMs : 999;
+    const isStopped = idleMs >= 45;
+
+    if (isStopped) {
+      this.scrollVelocity *= Math.exp(-16 * dtSec);
     }
 
     const diff = this.targetProgress - this.displayedProgress;
     const absDiff = Math.abs(diff);
 
-    if (absDiff < 0.0006) {
+    // Snap cleanly when stopped and close to target so it doesn't drift 1-2 frames after stopping.
+    if (absDiff < 0.0008 || (isStopped && absDiff < 0.0035)) {
       this.displayedProgress = this.targetProgress;
       return this.displayedProgress;
     }
 
-    // Adaptive smoothing: slightly tighter when gap is large or user reversed direction,
-    // gentle deceleration as displayed approaches target.
-    const adaptiveFactor = Math.min(2.2, 1 + absDiff * 2.5);
-    const alpha = 1 - Math.exp(-this.baseSmoothing * 60 * adaptiveFactor * dtSec);
+    // Tight tracking during scroll; rapid settle once user stops scrolling.
+    const effectiveRate = isStopped
+      ? Math.max(this.baseSmoothing * 2.4, 0.42)
+      : this.baseSmoothing * Math.min(1.8, 1 + absDiff * 2.0);
+
+    const alpha = 1 - Math.exp(-effectiveRate * 60 * dtSec);
     const desiredDelta = diff * alpha;
 
-    // Velocity-scaled limit prevents abrupt jumps on flicks while keeping catch-up smooth.
-    const dynamicCap = Math.min(
-      this.maxVel,
-      Math.max(this.minVel, this.minVel + this.scrollVelocity * 0.65)
-    );
+    const dynamicCap = isStopped
+      ? this.maxVel
+      : Math.min(this.maxVel, Math.max(this.minVel, this.minVel + this.scrollVelocity * 0.85));
     const maxStep = dynamicCap * dtSec;
     const clampedDelta = Math.max(-maxStep, Math.min(maxStep, desiredDelta));
 
     const next = this.displayedProgress + clampedDelta;
-    this.displayedProgress = Math.abs(this.targetProgress - next) < 0.0006 ? this.targetProgress : next;
+    this.displayedProgress = Math.abs(this.targetProgress - next) < 0.0008 ? this.targetProgress : next;
     return this.displayedProgress;
   }
 }

@@ -174,6 +174,7 @@ export default function ScrollAnimationShowcase({
     });
 
     // Immediately load frame 0 (plus ahead buffer when eager) so first frame is never blank.
+    lastRequestedFrameRef.current = 0;
     globalFrameCache.requestWindow(id, 0, 1, eager ? profile.prefetchAhead : 2, 0);
 
     const syncCanvasSize = () => {
@@ -241,7 +242,7 @@ export default function ScrollAnimationShowcase({
           );
         }
       },
-      { rootMargin: '250px 0px' }
+      { rootMargin: '600px 0px' }
     );
     intersectionObserver.observe(container);
 
@@ -283,10 +284,15 @@ export default function ScrollAnimationShowcase({
       }
 
       const frameCount = variantMeta.frameCount;
-      const wantedFrame = Math.min(
+      const rawWanted = Math.min(
         frameCount - 1,
         Math.max(0, Math.round(displayed * (frameCount - 1)))
       );
+      // On mobile, stride by 2 (30 unique frames/sec) to halve HTTP fetches & GPU uploads during swipes.
+      const wantedFrame =
+        curProfile.isMobile && frameCount > 120
+          ? Math.min(frameCount - 1, Math.round(rawWanted / 2) * 2)
+          : rawWanted;
 
       if (isInViewRef.current && wantedFrame !== lastRequestedFrameRef.current) {
         lastRequestedFrameRef.current = wantedFrame;
@@ -325,7 +331,6 @@ export default function ScrollAnimationShowcase({
       let renderMs = 0;
       let uploadMs = 0;
       if (shouldDraw) {
-        syncCanvasSize();
         const fitMode = mobileContain && curProfile.isMobile ? 'contain' : 'cover';
 
         if (glRenderer && glRenderer.isReady()) {

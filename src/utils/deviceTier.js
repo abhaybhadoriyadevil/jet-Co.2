@@ -41,20 +41,22 @@ export function getDeviceProfile() {
   const maxDpr =
     tier === 'low'
       ? 1
-      : tier === 'mid'
-        ? Math.min(rawDpr, 1.5)
-        : Math.min(rawDpr, 2);
+      : isMobile
+        ? Math.min(rawDpr, 1.15)
+        : tier === 'mid'
+          ? Math.min(rawDpr, 1.5)
+          : Math.min(rawDpr, 2);
 
   const cacheBudgetBytes =
     tier === 'low'
-      ? 32 * 1024 * 1024
+      ? 48 * 1024 * 1024
       : tier === 'mid'
-        ? 64 * 1024 * 1024
-        : 160 * 1024 * 1024;
+        ? 112 * 1024 * 1024
+        : 180 * 1024 * 1024;
 
-  const maxInFlight = isSlowNetwork ? 2 : isMobile ? 4 : 6;
-  const prefetchAhead = tier === 'low' ? 6 : tier === 'mid' ? 10 : 16;
-  const prefetchBehind = tier === 'low' ? 2 : 4;
+  const maxInFlight = isSlowNetwork ? 3 : isMobile ? 6 : 8;
+  const prefetchAhead = tier === 'low' ? 14 : isMobile ? 28 : 24;
+  const prefetchBehind = tier === 'low' ? 4 : isMobile ? 8 : 6;
   const targetFps = tier === 'low' ? 30 : 60;
   const sequenceVariant = tier === 'low' ? 'low' : isMobile ? 'mobile' : 'desktop';
 

@@ -313,6 +313,14 @@ export class GlobalFrameCacheManager {
     this.enqueue(sectionId, variant, baseUrl, clampedCenter, basePrio, padLength);
 
     const maxStep = Math.max(ahead, behind);
+    // Pass A: enqueue even-stepped frames first so fast swipes get immediate coverage across the window.
+    for (let step = 2; step <= ahead; step += 2) {
+      const fwd = clampedCenter + (direction >= 0 ? step : -step);
+      if (fwd >= 0 && fwd < frameCount) {
+        this.enqueue(sectionId, variant, baseUrl, fwd, basePrio + step * 0.5, padLength);
+      }
+    }
+    // Pass B: fill odd-stepped forward frames & behind frames.
     for (let step = 1; step <= maxStep; step += 1) {
       const fwd = clampedCenter + (direction >= 0 ? step : -step);
       const bwd = clampedCenter + (direction >= 0 ? -step : step);

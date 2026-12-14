@@ -1,0 +1,114 @@
+{
+  "home": {
+    "sourceFile": "1.mp4",
+    "sourceBytes": 22898385,
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "quality": 75,
+      "frameCount": 450,
+      "totalBytes": 14459122
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 24,
+      "quality": 72,
+      "frameCount": 360,
+      "totalBytes": 6319278
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 16,
+      "quality": 68,
+      "frameCount": 240,
+      "totalBytes": 3308524
+    }
+  },
+  "collection-3d": {
+    "sourceFile": "3.mp4",
+    "sourceBytes": 12246752,
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "quality": 75,
+      "frameCount": 240,
+      "totalBytes": 5380494
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 24,
+      "quality": 72,
+      "frameCount": 192,
+      "totalBytes": 2186966
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 16,
+      "quality": 68,
+      "frameCount": 128,
+      "totalBytes": 1106778
+    }
+  },
+  "showcase-3d": {
+    "sourceFile": "2.mp4",
+    "sourceBytes": 12207930,
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "quality": 75,
+      "frameCount": 240,
+      "totalBytes": 4775596
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 24,
+      "quality": 72,
+      "frameCount": 192,
+      "totalBytes": 1932918
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 16,
+      "quality": 68,
+      "frameCount": 128,
+      "totalBytes": 980084
+    }
+  },
+  "atmosphere-3d": {
+    "sourceFile": "6.mp4",
+    "sourceBytes": 15179296,
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "quality": 75,
+      "frameCount": 300,
+      "totalBytes": 4529526
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 24,
+      "quality": 72,
+      "frameCount": 240,
+      "totalBytes": 1862366
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 16,
+      "quality": 68,
+      "frameCount": 160,
+      "totalBytes": 981828
+    }
+  }
+}

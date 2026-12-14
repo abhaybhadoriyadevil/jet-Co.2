@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
-import ScrollVideoShowcase from "./components/ScrollVideoShowcase";
+import ScrollAnimationShowcase from "./components/ScrollAnimationShowcase";
+import PerformanceDebugOverlay from "./components/PerformanceDebugOverlay";
 import Hero from "./components/Hero";
-import videoOneSrc from "../assets/1.mp4";
-import videoTwoSrc from "../assets/2.mp4";
-import videoThreeSrc from "../assets/3.mp4";
-import videoSixSrc from "../assets/6.mp4";
+import sequenceManifest60 from "./data/sequenceManifest60.json";
+import sequenceManifestLegacy from "./data/sequenceManifest.json";
 import alsamaBloomGif from "../assets/images/alsama_scent_bloom.gif";
 import alsamaStackedGif from "../assets/images/alsama_scent_stacked.gif";
-
-const FIRST_VIDEO_SEGMENTS = [{ src: videoOneSrc, startTime: 0 }];
 
 const FIRST_VIDEO_CHAPTERS = [
   {
@@ -159,6 +156,14 @@ export default function App() {
       ? window.matchMedia("(max-width: 767px)").matches
       : false,
   );
+  const [useLegacyAnim] = useState(() => {
+    if (!import.meta.env.DEV || typeof window === "undefined") return false;
+    return new URLSearchParams(window.location.search).get("animation") === "legacy";
+  });
+  const activeManifest = useLegacyAnim ? sequenceManifestLegacy : sequenceManifest60;
+  const activeSeqRoot = useLegacyAnim ? "sequences" : "sequences-60fps";
+  const activePadLen = useLegacyAnim ? 4 : 6;
+
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activePage, setActivePage] = useState(() => getPageFromLocation());
 
@@ -378,49 +383,65 @@ export default function App() {
           />
         ) : (
           <>
-            <ScrollVideoShowcase
+            <ScrollAnimationShowcase
               id="home"
+              orderIndex={0}
               ariaLabel="Interactive 3D Diffuser Showcase"
-              segments={FIRST_VIDEO_SEGMENTS}
+              sequenceId="home"
+              sequenceMeta={activeManifest.home}
+              sequenceRoot={activeSeqRoot}
+              padLength={activePadLen}
               chapters={FIRST_VIDEO_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.06 : 0.08}
+              smoothing={isMobile ? 0.08 : 0.1}
               finishAt={0.96}
               eager
               onReady={() => setHeroVideoReady(true)}
               showScrollPrompt
             />
             <Hero />
-            <ScrollVideoShowcase
+            <ScrollAnimationShowcase
               id="collection-3d"
+              orderIndex={1}
               ariaLabel="Interactive 3D Signature Finishes Showcase"
-              videoSrc={videoThreeSrc}
+              sequenceId="collection-3d"
+              sequenceMeta={activeManifest["collection-3d"]}
+              sequenceRoot={activeSeqRoot}
+              padLength={activePadLen}
               chapters={THREE_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.06 : 0.08}
+              smoothing={isMobile ? 0.08 : 0.1}
               finishAt={0.96}
             />
             <Products
               onSelectProduct={setSelectedProduct}
               onViewAllProducts={() => handleNavigate("products")}
             />
-            <ScrollVideoShowcase
+            <ScrollAnimationShowcase
               id="showcase-3d"
+              orderIndex={2}
               ariaLabel="Interactive 3D Mist & Engineering Showcase"
-              videoSrc={videoTwoSrc}
+              sequenceId="showcase-3d"
+              sequenceMeta={activeManifest["showcase-3d"]}
+              sequenceRoot={activeSeqRoot}
+              padLength={activePadLen}
               chapters={TWO_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.06 : 0.08}
+              smoothing={isMobile ? 0.08 : 0.1}
               finishAt={0.96}
             />
             <Experience />
-            <ScrollVideoShowcase
+            <ScrollAnimationShowcase
               id="atmosphere-3d"
+              orderIndex={3}
               ariaLabel="Interactive 3D Atmospheric Diffusion Showcase"
-              videoSrc={videoSixSrc}
+              sequenceId="atmosphere-3d"
+              sequenceMeta={activeManifest["atmosphere-3d"]}
+              sequenceRoot={activeSeqRoot}
+              padLength={activePadLen}
               chapters={SIX_MP4_CHAPTERS}
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.06 : 0.08}
+              smoothing={isMobile ? 0.08 : 0.1}
               finishAt={0.96}
               blurWatermark
             />
@@ -464,6 +485,7 @@ export default function App() {
       />
 
       <WhatsAppButton />
+      <PerformanceDebugOverlay />
     </div>
   );
 }

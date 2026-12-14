@@ -1,0 +1,194 @@
+{
+  "home": {
+    "sequenceId": "home",
+    "sourceFile": "1.mp4",
+    "sourceBytes": 22898385,
+    "sourceFps": 24,
+    "interpolatedFps": 60,
+    "durationSec": 15,
+    "interpolationMethod": "rife-ncnn-vulkan (rife-v4.6, GPU RTX 3050)",
+    "sceneCuts": 0,
+    "availableVariants": [
+      "desktop",
+      "mobile",
+      "low"
+    ],
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "quality": 78,
+      "frameCount": 900,
+      "totalBytes": 31059652,
+      "avgFrameBytes": 34511,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 60,
+      "quality": 73,
+      "frameCount": 900,
+      "totalBytes": 15620616,
+      "avgFrameBytes": 17356,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 60,
+      "quality": 68,
+      "frameCount": 900,
+      "totalBytes": 12121860,
+      "avgFrameBytes": 13469,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    }
+  },
+  "collection-3d": {
+    "sequenceId": "collection-3d",
+    "sourceFile": "3.mp4",
+    "sourceBytes": 12246752,
+    "sourceFps": 24,
+    "interpolatedFps": 60,
+    "durationSec": 8,
+    "interpolationMethod": "rife-ncnn-vulkan (rife-v4.6, GPU RTX 3050)",
+    "sceneCuts": 0,
+    "availableVariants": [
+      "desktop",
+      "mobile",
+      "low"
+    ],
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "quality": 78,
+      "frameCount": 480,
+      "totalBytes": 11580900,
+      "avgFrameBytes": 24127,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 60,
+      "quality": 73,
+      "frameCount": 480,
+      "totalBytes": 5414492,
+      "avgFrameBytes": 11280,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 60,
+      "quality": 68,
+      "frameCount": 480,
+      "totalBytes": 4070224,
+      "avgFrameBytes": 8480,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    }
+  },
+  "showcase-3d": {
+    "sequenceId": "showcase-3d",
+    "sourceFile": "2.mp4",
+    "sourceBytes": 12207930,
+    "sourceFps": 24,
+    "interpolatedFps": 60,
+    "durationSec": 8,
+    "interpolationMethod": "rife-ncnn-vulkan (rife-v4.6, GPU RTX 3050)",
+    "sceneCuts": 0,
+    "availableVariants": [
+      "desktop",
+      "mobile",
+      "low"
+    ],
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "quality": 78,
+      "frameCount": 480,
+      "totalBytes": 10316532,
+      "avgFrameBytes": 21493,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 60,
+      "quality": 73,
+      "frameCount": 480,
+      "totalBytes": 4797880,
+      "avgFrameBytes": 9996,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 60,
+      "quality": 68,
+      "frameCount": 480,
+      "totalBytes": 3599222,
+      "avgFrameBytes": 7498,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    }
+  },
+  "atmosphere-3d": {
+    "sequenceId": "atmosphere-3d",
+    "sourceFile": "6.mp4",
+    "sourceBytes": 15179296,
+    "sourceFps": 24,
+    "interpolatedFps": 60,
+    "durationSec": 10,
+    "interpolationMethod": "rife-ncnn-vulkan (rife-v4.6, GPU RTX 3050)",
+    "sceneCuts": 0,
+    "availableVariants": [
+      "desktop",
+      "mobile",
+      "low"
+    ],
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "quality": 78,
+      "frameCount": 600,
+      "totalBytes": 9551380,
+      "avgFrameBytes": 15919,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "mobile": {
+      "width": 768,
+      "height": 432,
+      "fps": 60,
+      "quality": 73,
+      "frameCount": 600,
+      "totalBytes": 4564420,
+      "avgFrameBytes": 7607,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    },
+    "low": {
+      "width": 640,
+      "height": 360,
+      "fps": 60,
+      "quality": 68,
+      "frameCount": 600,
+      "totalBytes": 3525132,
+      "avgFrameBytes": 5875,
+      "pattern": "frame_%06d.webp",
+      "firstFrame": "frame_000001.webp"
+    }
+  }
+}

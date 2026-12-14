@@ -100,13 +100,13 @@ export default function Footer({ onNavigate }) {
                 </span>
               </div>
               <a
-                href="tel:+912248905412"
+                href="tel:+918686921170"
                 className="flex items-center gap-2 hover:text-on-surface transition-colors"
               >
                 <span className="material-symbols-outlined text-base md:text-title-md text-on-surface shrink-0" aria-hidden="true">
                   call
                 </span>
-                <span className="font-mono text-[11px] md:text-mono-sm">+91 22 4890 5412</span>
+                <span className="font-mono text-[11px] md:text-mono-sm">+91 8686921170</span>
               </a>
               <a
                 href="mailto:concierge@alsamascent.com"

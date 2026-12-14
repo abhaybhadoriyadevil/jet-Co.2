@@ -1,5 +1,5 @@
 export default function WhatsAppButton() {
-  const phone = '919304285586';
+  const phone = '918686921170';
   const message = encodeURIComponent(
     'Hello ALSAMA Scent, I would like to inquire about your luxury aroma diffusers.'
   );
@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp (+91 93042 85586)"
+      aria-label="Chat on WhatsApp (+91 8686921170)"
       title="Chat on WhatsApp"
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#5A5C3D]/80 backdrop-blur-md border border-pure-white/20 text-pure-white shadow-lg hover:bg-[#5A5C3D]/95 hover:scale-105 active:scale-95 transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
     >

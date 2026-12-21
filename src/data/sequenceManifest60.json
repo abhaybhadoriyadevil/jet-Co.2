@@ -2,7 +2,7 @@
   "home": {
     "sequenceId": "home",
     "sourceFile": "1.mp4",
-    "sourceBytes": 11381048,
+    "sourceBytes": 11745527,
     "sourceFps": 24,
     "interpolatedFps": 60,
     "durationSec": 10,
@@ -19,8 +19,8 @@
       "fps": 60,
       "quality": 78,
       "frameCount": 600,
-      "totalBytes": 17302902,
-      "avgFrameBytes": 28838,
+      "totalBytes": 23089112,
+      "avgFrameBytes": 38482,
       "pattern": "frame_%06d.webp",
       "firstFrame": "frame_000001.webp"
     },
@@ -30,8 +30,8 @@
       "fps": 60,
       "quality": 73,
       "frameCount": 600,
-      "totalBytes": 8241526,
-      "avgFrameBytes": 13736,
+      "totalBytes": 10976420,
+      "avgFrameBytes": 18294,
       "pattern": "frame_%06d.webp",
       "firstFrame": "frame_000001.webp"
     },
@@ -41,8 +41,8 @@
       "fps": 60,
       "quality": 68,
       "frameCount": 600,
-      "totalBytes": 6234900,
-      "avgFrameBytes": 10392,
+      "totalBytes": 8241392,
+      "avgFrameBytes": 13736,
       "pattern": "frame_%06d.webp",
       "firstFrame": "frame_000001.webp"
     }

@@ -6,7 +6,6 @@ import Hero from "./components/Hero";
 import sequenceManifest60 from "./data/sequenceManifest60.json";
 import sequenceManifestLegacy from "./data/sequenceManifest.json";
 import alsamaBloomGif from "../assets/images/alsama_scent_bloom.gif";
-import alsamaStackedGif from "../assets/images/alsama_scent_stacked.gif";
 
 const FIRST_VIDEO_CHAPTERS = [
   {
@@ -340,7 +339,7 @@ export default function App() {
         >
           <img
             key={gifCycle}
-            src={`${isMobile ? alsamaStackedGif : alsamaBloomGif}?cycle=${gifCycle}`}
+            src={`${alsamaBloomGif}?cycle=${gifCycle}`}
             alt="ALSAMA Scent"
             onLoad={() => setGifLoaded(true)}
             onError={() => setGifLoaded(true)}
@@ -402,26 +401,13 @@ export default function App() {
               showScrollPrompt
             />
             <Hero />
-            <ScrollAnimationShowcase
-              id="collection-3d"
-              orderIndex={1}
-              ariaLabel="Interactive 3D Signature Finishes Showcase"
-              sequenceId="collection-3d"
-              sequenceMeta={activeManifest["collection-3d"]}
-              sequenceRoot={activeSeqRoot}
-              padLength={activePadLen}
-              chapters={THREE_MP4_CHAPTERS}
-              trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.28 : 0.22}
-              finishAt={0.96}
-            />
             <Products
               onSelectProduct={setSelectedProduct}
               onViewAllProducts={() => handleNavigate("products")}
             />
             <ScrollAnimationShowcase
               id="showcase-3d"
-              orderIndex={2}
+              orderIndex={1}
               ariaLabel="Interactive 3D Mist & Engineering Showcase"
               sequenceId="showcase-3d"
               sequenceMeta={activeManifest["showcase-3d"]}
@@ -435,20 +421,6 @@ export default function App() {
               sidePanel={(activeChapter) => <AH333DetailsPanel activeChapter={activeChapter} />}
             />
             <Experience />
-            <ScrollAnimationShowcase
-              id="atmosphere-3d"
-              orderIndex={3}
-              ariaLabel="Interactive 3D Atmospheric Diffusion Showcase"
-              sequenceId="atmosphere-3d"
-              sequenceMeta={activeManifest["atmosphere-3d"]}
-              sequenceRoot={activeSeqRoot}
-              padLength={activePadLen}
-              chapters={SIX_MP4_CHAPTERS}
-              trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
-              smoothing={isMobile ? 0.28 : 0.22}
-              finishAt={0.96}
-              blurWatermark
-            />
             <Applications />
             <WhyChooseUs />
             <ClientLogos />

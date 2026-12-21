@@ -502,7 +502,7 @@ export default function ScrollAnimationShowcase({
       id={id}
       ref={containerRef}
       aria-label={ariaLabel}
-      className={`relative ${trackHeightClass} bg-surface border-b border-outline-variant ${
+      className={`relative ${trackHeightClass} ${stageBgClass || 'bg-primary'} border-b border-outline-variant ${
         fitBelowNavbar ? 'scroll-mt-20' : ''
       }`}
     >
@@ -517,7 +517,9 @@ export default function ScrollAnimationShowcase({
                 ? 'bg-[#C9CBBC] md:bg-primary'
                 : 'bg-primary'
         } ${
-          fitBelowNavbar ? 'top-20 h-[calc(100dvh-5rem)]' : 'top-0 h-[100dvh] min-h-[100svh]'
+          fitBelowNavbar
+            ? 'top-20 h-[calc(100lvh-5rem)] min-h-[calc(100dvh-5rem)]'
+            : 'top-0 h-[100lvh] min-h-[100dvh]'
         }`}
       >
         <div

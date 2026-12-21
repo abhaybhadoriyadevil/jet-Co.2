@@ -397,6 +397,8 @@ export default function App() {
               smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
               eager
+              canvasFilterClass="brightness-[1.10] contrast-[1.02]"
+              scrimClass="bg-gradient-to-t from-primary/55 via-primary/5 to-primary/20"
               onReady={() => setHeroVideoReady(true)}
               showScrollPrompt
             />

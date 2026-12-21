@@ -30,6 +30,28 @@ function drawCanvas2D(ctx, source, canvasW, canvasH, mode = 'cover', alignTop = 
   ctx.drawImage(source, dx, dy, drawW, drawH);
 }
 
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function applySidePanelTheme(el, progress) {
+  if (!el) return;
+  // Match 2.mp4 transition: Pearl Alabaster (#E4E6DD) at 0..14% -> Deep Obsidian (#0B0D09) by 44%
+  const t = Math.min(1, Math.max(0, (progress - 0.14) / 0.3));
+  const bgR = Math.round(lerp(228, 11, t));
+  const bgG = Math.round(lerp(230, 13, t));
+  const bgB = Math.round(lerp(221, 9, t));
+  const isDark = t >= 0.48;
+  el.style.backgroundColor = `rgb(${bgR}, ${bgG}, ${bgB})`;
+  el.style.setProperty('--sp-fg', isDark ? '#ffffff' : '#141512');
+  el.style.setProperty('--sp-muted', isDark ? 'rgba(255,255,255,0.74)' : 'rgba(20,21,18,0.72)');
+  el.style.setProperty('--sp-dim', isDark ? 'rgba(255,255,255,0.62)' : 'rgba(20,21,18,0.58)');
+  el.style.setProperty('--sp-border', isDark ? 'rgba(255,255,255,0.12)' : 'rgba(20,21,18,0.14)');
+  el.style.setProperty('--sp-surface', isDark ? 'rgba(255,255,255,0.03)' : 'rgba(20,21,18,0.04)');
+  el.style.setProperty('--sp-head-bg', isDark ? 'rgba(255,255,255,0.05)' : 'rgba(20,21,18,0.07)');
+  el.style.setProperty('--sp-accent', isDark ? 'rgba(252,211,77,0.9)' : '#4A5236');
+}
+
 function getChapterIndex(chapters, progress) {
   if (!chapters || chapters.length === 0) return -1;
   const idx = chapters.findIndex((c) => progress >= c.range[0] && progress < c.range[1]);
@@ -53,6 +75,11 @@ export default function ScrollAnimationShowcase({
   mobileContain = false,
   mobileBgClass = '',
   mobileEdgeColor = '',
+  frameInsetClass = '',
+  stageBgClass = '',
+  sidePanel = null,
+  canvasFilterClass = '',
+  scrimClass = 'bg-gradient-to-t from-primary/70 via-primary/15 to-primary/40',
   blurWatermark = false,
   eager = false,
   onReady,
@@ -60,6 +87,9 @@ export default function ScrollAnimationShowcase({
   const containerRef = useRef(null);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
+  const leftPillarRef = useRef(null);
+  const rightPillarRef = useRef(null);
+  const sidePanelRef = useRef(null);
   const progressBarRef = useRef(null);
   const scrollPromptRef = useRef(null);
 
@@ -94,7 +124,10 @@ export default function ScrollAnimationShowcase({
     return `${cleanBase}${sequenceRoot}/${sequenceId}/${variant}`;
   }, [sequenceRoot, sequenceId, variant]);
 
-  const firstFrameUrl = `${baseUrl}/frame_${'1'.padStart(padLength, '0')}.webp`;
+  const cacheVersion = sequenceMeta?.sourceBytes || '';
+  const firstFrameUrl = `${baseUrl}/frame_${'1'.padStart(padLength, '0')}.webp${
+    cacheVersion ? `?v=${cacheVersion}` : ''
+  }`;
 
   const motionRef = useRef(
     new AdaptiveMotionController({ baseSmoothing: smoothing, finishAt })
@@ -156,6 +189,7 @@ export default function ScrollAnimationShowcase({
       variant,
       baseUrl,
       padLength,
+      cacheVersion,
       frameCount: variantMeta.frameCount,
       frameWidth: variantMeta.width,
       frameHeight: variantMeta.height,
@@ -178,7 +212,7 @@ export default function ScrollAnimationShowcase({
     globalFrameCache.requestWindow(id, 0, 1, eager ? profile.prefetchAhead : 2, 0);
 
     const syncCanvasSize = () => {
-      const rect = stage.getBoundingClientRect();
+      const rect = (frameInsetClass || sidePanel ? canvas : stage).getBoundingClientRect();
       const qualityMods = performanceMonitor.getQualityModifiers(profileRef.current);
       const scale = qualityMods.dpr * qualityMods.resScale;
       const nextW = Math.max(1, Math.round(rect.width * scale));
@@ -196,7 +230,7 @@ export default function ScrollAnimationShowcase({
 
     syncCanvasSize();
     const resizeObserver = new ResizeObserver(syncCanvasSize);
-    resizeObserver.observe(stage);
+    resizeObserver.observe(frameInsetClass || sidePanel ? canvas : stage);
 
     let lastWindowWidth = window.innerWidth;
     let refreshTimer = 0;
@@ -257,6 +291,8 @@ export default function ScrollAnimationShowcase({
       });
     }, container);
 
+    applySidePanelTheme(sidePanelRef.current, motionRef.current.displayedProgress);
+
     const tick = (timeSec, deltaMs) => {
       if (!isInViewRef.current && !needsRedrawRef.current) return;
 
@@ -273,6 +309,9 @@ export default function ScrollAnimationShowcase({
       }
       if (scrollPromptRef.current) {
         scrollPromptRef.current.style.opacity = displayed < 0.06 ? '0.8' : '0';
+      }
+      if (sidePanelRef.current) {
+        applySidePanelTheme(sidePanelRef.current, displayed);
       }
 
       if (chapters && chapters.length > 0) {
@@ -331,7 +370,8 @@ export default function ScrollAnimationShowcase({
       let renderMs = 0;
       let uploadMs = 0;
       if (shouldDraw) {
-        const fitMode = mobileContain && curProfile.isMobile ? 'contain' : 'cover';
+        const useInsetContain = Boolean(frameInsetClass) && !sidePanel && !curProfile.isMobile;
+        const fitMode = useInsetContain || (mobileContain && curProfile.isMobile) ? 'contain' : 'cover';
 
         if (glRenderer && glRenderer.isReady()) {
           const glRes = glRenderer.draw(
@@ -355,6 +395,30 @@ export default function ScrollAnimationShowcase({
             drawCanvas2D(ctx2d, best.bitmap, canvas.width, canvas.height, fitMode, fitBelowNavbar);
             renderMs = performance.now() - t0;
           }
+        }
+
+        if (frameInsetClass && best.bitmap) {
+          const bw = best.bitmap.width || 1280;
+          const bh = best.bitmap.height || 720;
+          const drawPillar = (pillarEl) => {
+            if (!pillarEl) return;
+            const pCtx = pillarEl.getContext('2d', { alpha: false });
+            if (!pCtx) return;
+            // Draw the clean left-center marble slice (excluding the right-side icon) so both pillars show pure marble wave & color transitions.
+            pCtx.drawImage(
+              best.bitmap,
+              bw * 0.34,
+              bh * 0.14,
+              bw * 0.19,
+              bh * 0.72,
+              0,
+              0,
+              pillarEl.width,
+              pillarEl.height
+            );
+          };
+          drawPillar(leftPillarRef.current);
+          drawPillar(rightPillarRef.current);
         }
 
         drawnFrameRef.current = best.index;
@@ -445,31 +509,101 @@ export default function ScrollAnimationShowcase({
       <div
         ref={stageRef}
         className={`sticky w-full overflow-hidden flex items-center justify-center ${
-          mobileBgClass
-            ? `${mobileBgClass} md:bg-primary`
-            : mobileContain
-              ? 'bg-[#C9CBBC] md:bg-primary'
-              : 'bg-primary'
+          stageBgClass
+            ? stageBgClass
+            : mobileBgClass
+              ? `${mobileBgClass} md:bg-primary`
+              : mobileContain
+                ? 'bg-[#C9CBBC] md:bg-primary'
+                : 'bg-primary'
         } ${
           fitBelowNavbar ? 'top-20 h-[calc(100dvh-5rem)]' : 'top-0 h-[100dvh] min-h-[100svh]'
         }`}
       >
-        <img
-          src={firstFrameUrl}
-          alt=""
-          aria-hidden="true"
-          className={`absolute inset-0 w-full h-full pointer-events-none select-none ${
-            mobileContain ? 'object-contain md:object-cover' : 'object-cover'
-          } ${fitBelowNavbar ? 'object-top' : 'object-center'} ${
-            hasFirstFrame ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
+        <div
+          className={`absolute ${
+            sidePanel
+              ? 'inset-x-0 top-14 aspect-video bottom-auto lg:aspect-auto lg:inset-y-0 lg:right-auto lg:w-[46%] xl:w-[48%] lg:top-20 lg:bottom-0'
+              : frameInsetClass || 'inset-0'
+          } overflow-hidden`}
+        >
+          <img
+            src={firstFrameUrl}
+            alt=""
+            aria-hidden="true"
+            className={`absolute inset-0 w-full h-full pointer-events-none select-none ${
+              sidePanel
+                ? 'object-cover'
+                : frameInsetClass
+                  ? 'object-cover md:object-contain'
+                  : mobileContain
+                    ? 'object-contain md:object-cover'
+                    : 'object-cover'
+            } ${fitBelowNavbar ? 'object-top' : 'object-center'} ${
+              hasFirstFrame ? 'opacity-0' : 'opacity-100'
+            } ${canvasFilterClass}`}
+          />
 
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full block z-[1]"
-          aria-hidden="true"
-        />
+          <canvas
+            ref={canvasRef}
+            className={`absolute inset-0 w-full h-full block z-[1] ${canvasFilterClass}`}
+            aria-hidden="true"
+          />
+
+          {frameInsetClass && !sidePanel && (
+            <>
+              {/* Top & bottom soft edge blend on desktop */}
+              <div
+                className="pointer-events-none hidden md:block absolute inset-x-0 top-0 h-10 z-[3] bg-gradient-to-b from-[#0F1105] to-transparent"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 h-12 z-[3] bg-gradient-to-t from-[#0F1105] to-transparent"
+                aria-hidden="true"
+              />
+
+              {/* Left animated marble pillar */}
+              <div
+                className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[22%] lg:w-[25%] z-[2] overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0) 100%)',
+                  maskImage:
+                    'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0) 100%)',
+                }}
+                aria-hidden="true"
+              >
+                <canvas
+                  ref={leftPillarRef}
+                  width={320}
+                  height={540}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25" />
+              </div>
+
+              {/* Right animated marble pillar */}
+              <div
+                className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-[22%] lg:w-[25%] z-[2] overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0) 100%)',
+                  maskImage:
+                    'linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0) 100%)',
+                }}
+                aria-hidden="true"
+              >
+                <canvas
+                  ref={rightPillarRef}
+                  width={320}
+                  height={540}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-black/25" />
+              </div>
+            </>
+          )}
+        </div>
 
         {blurWatermark && (
           <div
@@ -505,10 +639,10 @@ export default function ScrollAnimationShowcase({
           </>
         )}
 
-        {activeChapter && (
-          <>
+        {activeChapter && !sidePanel && (
+          <div>
             <div
-              className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-primary/70 via-primary/15 to-primary/40"
+              className={`pointer-events-none absolute inset-0 z-[2] ${scrimClass}`}
               aria-hidden="true"
             />
 
@@ -543,7 +677,20 @@ export default function ScrollAnimationShowcase({
                 </div>
               </div>
             </div>
-          </>
+          </div>
+        )}
+
+        {sidePanel && (
+          <div
+            ref={sidePanelRef}
+            style={{
+              backgroundColor: 'rgb(228, 230, 221)',
+              borderColor: 'var(--sp-border, rgba(20,21,18,0.14))',
+            }}
+            className="flex flex-col justify-start lg:justify-center absolute inset-x-0 top-[calc(3.5rem+56.25vw)] bottom-0 px-4 py-4 border-t lg:border-t-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[54%] xl:w-[52%] lg:pt-20 lg:pb-5 lg:px-8 xl:px-12 lg:border-l z-[4] overflow-y-auto"
+          >
+            {typeof sidePanel === 'function' ? sidePanel(activeChapter) : sidePanel}
+          </div>
         )}
 
         {showScrollPrompt && (

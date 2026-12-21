@@ -70,9 +70,11 @@ export class GlobalFrameCacheManager {
     return `${sectionId}:${variant}:${index}`;
   }
 
-  getFrameUrl(baseUrl, index, padLength = 6) {
+  getFrameUrl(baseUrl, index, padLength = 6, cacheVersion = '') {
     const padded = String(index + 1).padStart(padLength, '0');
-    return `${baseUrl}/frame_${padded}.webp`;
+    return cacheVersion
+      ? `${baseUrl}/frame_${padded}.webp?v=${cacheVersion}`
+      : `${baseUrl}/frame_${padded}.webp`;
   }
 
   setGlobalBudget({ cacheBudgetBytes, maxInFlight }) {
@@ -353,13 +355,15 @@ export class GlobalFrameCacheManager {
     if (this.cache.has(key) || this.inFlight.has(key) || this.failedKeys.has(key)) {
       return;
     }
+    const section = this.sections.get(sectionId);
+    const cacheVersion = section?.cacheVersion || '';
     const existing = this.pendingQueue.get(key);
     if (!existing || priority < existing.priority) {
       this.pendingQueue.set(key, {
         sectionId,
         variant,
         index,
-        url: this.getFrameUrl(baseUrl, index, padLength),
+        url: this.getFrameUrl(baseUrl, index, padLength, cacheVersion),
         priority,
       });
     }

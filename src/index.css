@@ -118,6 +118,33 @@ body {
   }
 }
 
+@keyframes clientMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.client-marquee-track {
+  animation: clientMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.client-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
 .chapter-eyebrow-enter {
   animation: chapterReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }

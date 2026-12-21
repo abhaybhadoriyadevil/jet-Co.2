@@ -12,10 +12,10 @@ const RIFE_EXE = path.join(RIFE_DIR, 'rife-ncnn-vulkan.exe');
 const RIFE_MODEL = path.join(RIFE_DIR, 'rife-v4.6');
 
 const VIDEOS = [
-  { id: 'home', file: '1.mp4', sourceFps: 24, durationSec: 15.0, targetFrames: 900 },
+  { id: 'home', file: '1.mp4', sourceFps: 24, durationSec: 10.0, targetFrames: 600 },
   { id: 'collection-3d', file: '3.mp4', sourceFps: 24, durationSec: 8.0, targetFrames: 480 },
-  { id: 'showcase-3d', file: '2.mp4', sourceFps: 24, durationSec: 8.0, targetFrames: 480 },
-  { id: 'atmosphere-3d', file: '6.mp4', sourceFps: 24, durationSec: 10.0, targetFrames: 600 },
+  { id: 'showcase-3d', file: '2.mp4', sourceFps: 24, durationSec: 4.0, targetFrames: 240 },
+  { id: 'atmosphere-3d', file: '6.mp4', sourceFps: 24, durationSec: 8.0, targetFrames: 480 },
 ];
 
 const TIERS = {
@@ -183,8 +183,17 @@ function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.mkdirSync(TMP_ROOT, { recursive: true });
 
-  const manifest = {};
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+  const onlyIds = onlyArg
+    ? new Set(onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean))
+    : null;
+  const manifestPath = path.join(ROOT, 'src', 'data', 'sequenceManifest60.json');
+  const manifest = onlyIds && fs.existsSync(manifestPath)
+    ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    : {};
+
   for (const video of VIDEOS) {
+    if (onlyIds && !onlyIds.has(video.id)) continue;
     manifest[video.id] = processVideo(video);
   }
 

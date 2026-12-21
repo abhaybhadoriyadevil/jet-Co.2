@@ -1,14 +1,20 @@
 import { useState } from "react";
-import { CATALOG_PRODUCTS, PRODUCT_CATEGORIES } from "../data/catalog";
-import bannerCommercial from "../../assets/images/banner 2.png";
-import bannerOils from "../../assets/images/banner 4.png";
-import commercialCategoryImg from "../../assets/Aroma Diffusers & Scent Systems _ Chiyang/imgi_6_A316_(1).png";
-import oilsCategoryImg from "../../assets/Aroma Diffusers & Scent Systems _ Chiyang/Amber Lavender Essential Oil Bottle.png";
+import { CATALOG_PRODUCTS, PRODUCT_CATEGORIES, SIGNATURE_BOTTLES } from "../data/catalog";
+import bannerCommercial from "../../assets/images/Luxury Diffuser in a Serene Interior.png";
+import platformImg from "../../assets/images/plateform.png";
+import commercialCategoryImg from "../../assets/images/Smart Black Marble Fragrance Diffuser.png";
 
 const CATEGORY_THUMBNAILS = {
   commercial: commercialCategoryImg,
-  oils: oilsCategoryImg,
+  oils: SIGNATURE_BOTTLES[2].image,
 };
+
+const BANNER_BOTTLES = [
+  SIGNATURE_BOTTLES[0],
+  SIGNATURE_BOTTLES[1],
+  SIGNATURE_BOTTLES[2],
+  SIGNATURE_BOTTLES[7],
+];
 
 const CATEGORY_BANNERS = {
   commercial: {
@@ -20,12 +26,13 @@ const CATEGORY_BANNERS = {
       "High-output multi-zone diffusion engineered for hotels, galleries, and flagship retail.",
   },
   oils: {
-    image: bannerOils,
-    alt: "Alsama Scent Fragrance & Botanical Oils Collection",
+    image: platformImg,
+    alt: "Alsama Scent Fragrance & Botanical Oils Collection on Luxury Podium",
     eyebrow: "Pure Botanicals",
     title: "Fragrance & Essential Oils",
     subtitle:
       "100% waterless IFRA-certified concentrates formulated for effortless cold-air atomization.",
+    showPlatformBottles: true,
   },
 };
 
@@ -191,10 +198,10 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
                         src={thumb}
                         alt=""
                         aria-hidden="true"
-                        className={`object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 ${
+                        className={`object-contain transition-transform duration-300 group-hover:scale-105 ${
                           isCommercial
-                            ? "h-24 w-20 sm:h-32 sm:w-28"
-                            : "h-16 w-16 sm:h-24 sm:w-24"
+                            ? "h-20 w-24 sm:h-28 sm:w-32"
+                            : "h-20 w-20 sm:h-28 sm:w-28"
                         }`}
                       />
                     </div>
@@ -211,7 +218,7 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
             })}
           </div>
 
-          <div className="relative w-full overflow-hidden rounded-xs border border-outline-variant bg-primary">
+          <div className="relative w-full overflow-hidden rounded-xs border border-outline-variant bg-[#070709]">
             <img
               key={activeCategory}
               src={activeBanner.image}
@@ -219,10 +226,28 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
               className="w-full h-44 sm:h-64 md:h-80 lg:h-[420px] object-cover object-center block"
             />
             <div
-              className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/45 to-primary/15"
+              className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"
               aria-hidden="true"
             />
-            <div className="hidden sm:flex absolute inset-0 flex-col justify-center p-8 lg:p-10 max-w-xl text-on-primary">
+            {activeBanner.showPlatformBottles && (
+              <div className="pointer-events-none absolute inset-0 flex items-end justify-center sm:justify-end sm:pr-6 md:pr-10 lg:pr-14 pb-4 sm:pb-8 md:pb-10 lg:pb-14">
+                <div className="flex items-end justify-center -space-x-3 sm:-space-x-4 md:-space-x-5">
+                  {BANNER_BOTTLES.map((bottle, idx) => (
+                    <img
+                      key={bottle.id}
+                      src={bottle.image}
+                      alt={bottle.name}
+                      className={`object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.9)] ${
+                        idx === 1 || idx === 2
+                          ? "h-24 sm:h-36 md:h-44 lg:h-56 z-10"
+                          : "h-20 sm:h-32 md:h-40 lg:h-48 opacity-95"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="hidden sm:flex relative z-20 sm:absolute inset-0 flex-col justify-center p-8 lg:p-10 max-w-xl text-on-primary">
               <span className="font-label text-label-sm uppercase tracking-widest text-on-primary/85">
                 {activeBanner.eyebrow}
               </span>

@@ -1,8 +1,13 @@
 import logoAsset from '../../Logo.png';
 import heroImageAsset from '../../assets/images/Luxury Diffuser in a Serene Interior.png';
-import jetCoAromaAsset from '../../assets/images/Jet Co. Aromatherapy Oil Collection.png';
-import jetCoEssentialAsset from '../../assets/images/Jet Co. Essential Oil Collection.png';
-import jetCoLavenderAsset from '../../assets/images/Jet Co. Lavender Essential Oil Ad.png';
+import bottle1Asset from '../../assets/images/Bottles/Sea Stone Citrus Diffuser Splash.png';
+import bottle2Asset from '../../assets/images/Bottles/Alsama New Tea & Thyme Fragrance Bottle.png';
+import bottle3Asset from '../../assets/images/Bottles/Sandalwood Aroma Diffuser Bottle.png';
+import bottle4Asset from '../../assets/images/Bottles/Spring Bouquet Fragrance Bottle with Magnolia and Pine Cones.png';
+import bottle5Asset from '../../assets/images/Bottles/Bergamot Orange Clove Fragrance Bottle.png';
+import bottle6Asset from '../../assets/images/Bottles/Delicate Petals Fragrance Bottle Mockup.png';
+import bottle7Asset from '../../assets/images/Bottles/Linden Blossom Fragrance Bottle Mockup.png';
+import bottle8Asset from '../../assets/images/Bottles/Luxurious Rouge Saffron Diffuser Bottle.png';
 import r1Asset from '../../assets/images/r1.jpg';
 import r2Asset from '../../assets/images/r2.jpg';
 import r3Asset from '../../assets/images/r3.jpg';
@@ -11,8 +16,8 @@ import r5Asset from '../../assets/images/r5.jpg';
 import r6Asset from '../../assets/images/r6.jpg';
 import r7Asset from '../../assets/images/r7.jpg';
 import r8Asset from '../../assets/images/r8.jpg';
-import aromaA316 from '../../assets/Aroma Diffusers & Scent Systems _ Chiyang/imgi_6_A316_(1).png';
-import aromaA316Hover from '../../assets/Aroma Diffusers & Scent Systems _ Chiyang/imgi_7_A316_(4).png';
+import aromaA316 from '../../assets/images/Smart Black Marble Fragrance Diffuser.png';
+import aromaA316Hover from '../../assets/images/Luxury Diffuser in a Serene Interior.png';
 
 export const LOGO_URL = logoAsset;
 
@@ -33,7 +38,7 @@ export const PRODUCTS = [
     specLine: 'Coverage: 250 m² · 28 dB',
     shortDesc:
       'Brushed architectural aluminum housing engineered for balanced residential and boutique scenting.',
-    image: jetCoAromaAsset,
+    image: bottle1Asset,
     alt: 'JET-01 Anodized Silver rectangular cold-air aroma diffuser',
     specs: [
       { label: 'Coverage', value: '250 m²' },
@@ -53,7 +58,7 @@ export const PRODUCTS = [
     specLine: 'Coverage: 180 m² · App Sync',
     shortDesc:
       'Matte ceramic alabaster finish with champagne bronze trim for serene, light-filled living spaces.',
-    image: jetCoEssentialAsset,
+    image: bottle2Asset,
     alt: 'JET-02 Ceramic Alabaster White rectangular cold-air aroma diffuser',
     specs: [
       { label: 'Coverage', value: '180 m²' },
@@ -73,7 +78,7 @@ export const PRODUCTS = [
     specLine: 'Coverage: 400 m² · HVAC Ready',
     shortDesc:
       'Anodized obsidian monolith built for high-ceiling hotel lobbies, galleries, and flagship retail.',
-    image: jetCoLavenderAsset,
+    image: bottle3Asset,
     alt: 'JET-03 Obsidian Black rectangular cold-air aroma diffuser',
     specs: [
       { label: 'Coverage', value: '400 m²' },
@@ -214,83 +219,202 @@ export const CATALOG_PRODUCTS = [
     id: 'cat-a316',
     slug: 'elite-tower-aroma-diffuser',
     category: 'commercial',
-    name: 'Elite Tower Aroma Diffuser',
-    model: 'A316-V2.0',
-    finish: 'Gold and Black · Glass & Stainless Steel',
-    coverage: '900 m² / 2,700 m³',
-    specLine: 'Coverage: 900 m² (2,700 m³) · 1,000 ml',
+    name: 'A-H333 Smart HVAC Aroma Diffuser',
+    model: 'A-H333',
+    finish: 'Black · Glass + Stainless Steel',
+    coverage: 'S / M / L · HVAC Ready',
+    specLine: '200–1000 mL · Smart App & HVAC',
     shortDesc:
-      'Premium fragrance diffusion system designed for large commercial and luxury spaces with metallic construction and optional smart IoT control.',
+      'Smart HVAC aroma diffuser with waterless diffusion, intelligent scent management, app remote control, and real-time oil monitoring.',
     image: aromaA316,
     hoverImage: aromaA316Hover,
-    alt: 'ALSAMA Scent Elite Tower Aroma Diffuser in Gold and Black',
+    alt: 'ALSAMA Scent A-H333 Smart HVAC Aroma Diffuser in Black Marble',
     specs: [
-      { label: 'Coverage Area', value: 'Up to 900 m² (~9,700 sq. ft.)' },
-      { label: 'Coverage Volume', value: 'Up to 2,700 m³' },
-      { label: 'Oil Capacity', value: '1,000 ml' },
-      { label: 'IoT Connectivity', value: 'Optional Smart IoT' },
+      { label: 'Models & Capacity', value: 'S (200 mL) · M (500 mL) · L (1000 mL)' },
+      { label: 'Power & Voltage', value: '5.1 W / 8 W / 10.6 W · DC 12V' },
+      { label: 'Material', value: 'Glass + Stainless Steel' },
+      { label: 'Smart Control', value: 'App, IoT & Real-Time Oil Monitor' },
     ],
   },
 
-  // Fragrance & Botanical Oils
+  // Fragrance & Botanical Oils (8 Signature 500 ml Bottles)
   {
-    id: 'cat-oil-1',
+    id: 'cat-oil-sea-stone',
     category: 'oils',
-    name: 'White Magnolia & Sage Oil',
+    name: 'Sea Stone',
     model: 'OIL-01',
     price: 95,
-    finish: 'Pure Botanical Concentrate',
+    finish: 'Citrus · Oceanic · Marine Aromatic',
     coverage: '60+ Days',
     noise: 'IFRA Certified',
-    specLine: '500 ml · Pure Cold-Air Grade',
-    shortDesc: 'Crisp white magnolia petals layered with crushed sage and warm cedarwood.',
-    image: jetCoAromaAsset,
-    alt: 'White Magnolia and Sage pure botanical diffuser oil',
+    specLine: '500 ml · Citrus · Marine Aromatic',
+    shortDesc:
+      'Crisp citrus zest and pink grapefruit layered over mineral sea stone and cool marine aromatics.',
+    image: bottle1Asset,
+    alt: 'Alsama Scent Sea Stone 500 ml diffuser essential oil bottle',
     specs: [
       { label: 'Volume', value: '500 ml Amber Glass' },
       { label: 'Formulation', value: '100% Waterless Oil' },
-      { label: 'Origin', value: 'Grasse Botanicals' },
-      { label: 'Compatibility', value: 'All Alsama Scent Units' },
+      { label: 'Notes', value: 'Citrus · Oceanic · Marine' },
+      { label: 'Origin', value: 'Made in Germany' },
     ],
   },
   {
-    id: 'cat-oil-2',
+    id: 'cat-oil-new-tea-thyme',
     category: 'oils',
-    name: 'Hinoki & Smoked Cedar Oil',
+    name: 'New Tea & Thyme',
     model: 'OIL-02',
-    price: 110,
-    finish: 'Reserve Hotel Blend',
+    price: 98,
+    finish: 'Tea · Cedarwood · Musky',
     coverage: '60+ Days',
     noise: 'IFRA Certified',
-    specLine: '500 ml · Reserve Collection',
-    shortDesc: 'Japanese hinoki cypress, dry vetiver, and bergamot rind for serene interiors.',
-    image: jetCoEssentialAsset,
-    alt: 'Hinoki and Smoked Cedar reserve fragrance oil',
+    specLine: '500 ml · Tea · Cedarwood · Musky',
+    shortDesc:
+      'Freshly steeped green tea leaves balanced with wild garden thyme, dry cedarwood, and soft musk.',
+    image: bottle2Asset,
+    alt: 'Alsama Scent New Tea and Thyme 500 ml diffuser essential oil bottle',
     specs: [
       { label: 'Volume', value: '500 ml Amber Glass' },
       { label: 'Formulation', value: '100% Waterless Oil' },
-      { label: 'Notes', value: 'Hinoki · Cedar · Vetiver' },
-      { label: 'Compatibility', value: 'All Alsama Scent Units' },
+      { label: 'Notes', value: 'Tea · Cedarwood · Musky' },
+      { label: 'Origin', value: 'Made in Germany' },
     ],
   },
   {
-    id: 'cat-oil-3',
+    id: 'cat-oil-sandalwood',
     category: 'oils',
-    name: 'Lavender & Limestone Oil',
+    name: 'Sandalwood',
     model: 'OIL-03',
-    price: 105,
-    finish: 'Botanical Signature Blend',
+    price: 110,
+    finish: 'Olibanum · Vanilla · Cedarwood',
     coverage: '60+ Days',
     noise: 'IFRA Certified',
-    specLine: '500 ml · Signature Collection',
-    shortDesc: 'French highland lavender balanced with crisp bergamot and mineral limestone.',
-    image: jetCoLavenderAsset,
-    alt: 'Lavender and Limestone signature fragrance oil',
+    specLine: '500 ml · Olibanum · Vanilla · Cedar',
+    shortDesc:
+      'Creamy Mysore sandalwood enriched with resinous olibanum, warm Madagascar vanilla, and cedarwood.',
+    image: bottle3Asset,
+    alt: 'Alsama Scent Sandalwood 500 ml diffuser essential oil bottle',
     specs: [
       { label: 'Volume', value: '500 ml Amber Glass' },
       { label: 'Formulation', value: '100% Waterless Oil' },
-      { label: 'Notes', value: 'Lavender · Bergamot · Musk' },
-      { label: 'Compatibility', value: 'All Alsama Scent Units' },
+      { label: 'Notes', value: 'Olibanum · Vanilla · Cedarwood' },
+      { label: 'Origin', value: 'Made in Germany' },
     ],
   },
+  {
+    id: 'cat-oil-spring-bouquet',
+    category: 'oils',
+    name: 'Spring Bouquet',
+    model: 'OIL-04',
+    price: 102,
+    finish: 'Magnolia · Cedarwood · Balsamic',
+    coverage: '60+ Days',
+    noise: 'IFRA Certified',
+    specLine: '500 ml · Magnolia · Cedarwood',
+    shortDesc:
+      'Luminous white magnolia blossoms softened with warm balsamic resins and architectural cedarwood.',
+    image: bottle4Asset,
+    alt: 'Alsama Scent Spring Bouquet 500 ml diffuser essential oil bottle',
+    specs: [
+      { label: 'Volume', value: '500 ml Amber Glass' },
+      { label: 'Formulation', value: '100% Waterless Oil' },
+      { label: 'Notes', value: 'Magnolia · Cedarwood · Balsamic' },
+      { label: 'Origin', value: 'Made in Germany' },
+    ],
+  },
+  {
+    id: 'cat-oil-colors-of-the-wind',
+    category: 'oils',
+    name: 'The Colors of the Wind',
+    model: 'OIL-05',
+    price: 105,
+    finish: 'Bergamot · Orange · Clove',
+    coverage: '60+ Days',
+    noise: 'IFRA Certified',
+    specLine: '500 ml · Bergamot · Orange · Clove',
+    shortDesc:
+      'Sun-ripened Calabrian bergamot and blood orange spiced with aromatic warm clove bud.',
+    image: bottle5Asset,
+    alt: 'Alsama Scent The Colors of the Wind 500 ml diffuser essential oil bottle',
+    specs: [
+      { label: 'Volume', value: '500 ml Amber Glass' },
+      { label: 'Formulation', value: '100% Waterless Oil' },
+      { label: 'Notes', value: 'Bergamot · Orange · Clove' },
+      { label: 'Origin', value: 'Made in Germany' },
+    ],
+  },
+  {
+    id: 'cat-oil-delicate-petals',
+    category: 'oils',
+    name: 'Delicate Petals',
+    model: 'OIL-06',
+    price: 105,
+    finish: 'Floral · Coumarin · Heliotrope',
+    coverage: '60+ Days',
+    noise: 'IFRA Certified',
+    specLine: '500 ml · Coumarin · Heliotrope',
+    shortDesc:
+      'Velvety purple heliotrope and powdery tonka coumarin crafted for serene bedrooms and boutiques.',
+    image: bottle6Asset,
+    alt: 'Alsama Scent Delicate Petals 500 ml diffuser essential oil bottle',
+    specs: [
+      { label: 'Volume', value: '500 ml Amber Glass' },
+      { label: 'Formulation', value: '100% Waterless Oil' },
+      { label: 'Notes', value: 'Floral · Coumarin · Heliotrope' },
+      { label: 'Origin', value: 'Made in Germany' },
+    ],
+  },
+  {
+    id: 'cat-oil-linden-blossom',
+    category: 'oils',
+    name: 'Linden Blossom',
+    model: 'OIL-07',
+    price: 108,
+    finish: 'Galbanum · Lavender · Orris',
+    coverage: '60+ Days',
+    noise: 'IFRA Certified',
+    specLine: '500 ml · Galbanum · Lavender · Orris',
+    shortDesc:
+      'Green galbanum and highland lavender grounded by noble iris root (orris) and honeyed linden.',
+    image: bottle7Asset,
+    alt: 'Alsama Scent Linden Blossom 500 ml diffuser essential oil bottle',
+    specs: [
+      { label: 'Volume', value: '500 ml Amber Glass' },
+      { label: 'Formulation', value: '100% Waterless Oil' },
+      { label: 'Notes', value: 'Galbanum · Lavender · Orris' },
+      { label: 'Origin', value: 'Made in Germany' },
+    ],
+  },
+  {
+    id: 'cat-oil-luxurious-rouge',
+    category: 'oils',
+    name: 'Luxurious Rouge',
+    model: 'OIL-08',
+    price: 120,
+    finish: 'Saffron · Moss · Ambroxan',
+    coverage: '60+ Days',
+    noise: 'IFRA Certified',
+    specLine: '500 ml · Saffron · Moss · Ambroxan',
+    shortDesc:
+      'Opulent red saffron threads woven with oakmoss and radiant ambroxan for signature hospitality lobbies.',
+    image: bottle8Asset,
+    alt: 'Alsama Scent Luxurious Rouge 500 ml diffuser essential oil bottle',
+    specs: [
+      { label: 'Volume', value: '500 ml Amber Glass' },
+      { label: 'Formulation', value: '100% Waterless Oil' },
+      { label: 'Notes', value: 'Saffron · Moss · Ambroxan' },
+      { label: 'Origin', value: 'Made in Germany' },
+    ],
+  },
+];
+
+export const SIGNATURE_BOTTLES = [
+  { id: 'sea-stone', name: 'Sea Stone', notes: 'Citrus · Oceanic · Marine Aromatic', volume: '500 ML', image: bottle1Asset },
+  { id: 'new-tea-thyme', name: 'New Tea & Thyme', notes: 'Tea · Cedarwood · Musky', volume: '500 ML', image: bottle2Asset },
+  { id: 'sandalwood', name: 'Sandalwood', notes: 'Olibanum · Vanilla · Cedarwood', volume: '500 ML', image: bottle3Asset },
+  { id: 'spring-bouquet', name: 'Spring Bouquet', notes: 'Magnolia · Cedarwood · Balsamic', volume: '500 ML', image: bottle4Asset },
+  { id: 'colors-of-the-wind', name: 'The Colors of the Wind', notes: 'Bergamot · Orange · Clove', volume: '500 ML', image: bottle5Asset },
+  { id: 'delicate-petals', name: 'Delicate Petals', notes: 'Floral · Coumarin · Heliotrope', volume: '500 ML', image: bottle6Asset },
+  { id: 'linden-blossom', name: 'Linden Blossom', notes: 'Galbanum · Lavender · Orris', volume: '500 ML', image: bottle7Asset },
+  { id: 'luxurious-rouge', name: 'Luxurious Rouge', notes: 'Saffron · Moss · Ambroxan', volume: '500 ML', image: bottle8Asset },
 ];

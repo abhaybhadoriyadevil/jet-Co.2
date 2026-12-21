@@ -134,6 +134,8 @@ import CartDrawer from "./components/CartDrawer";
 import SearchModal from "./components/SearchModal";
 import AccountModal from "./components/AccountModal";
 import WhatsAppButton from "./components/WhatsAppButton";
+import AH333DetailsPanel from "./components/AH333DetailsPanel";
+import ClientLogos from "./components/ClientLogos";
 import { BOTANICAL_OILS } from "./data/catalog";
 
 const BASE_PATH = import.meta.env.BASE_URL.endsWith("/")
@@ -396,6 +398,8 @@ export default function App() {
               smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
               eager
+              canvasFilterClass="brightness-[1.24] contrast-[1.05] saturate-[1.08]"
+              scrimClass="bg-gradient-to-t from-primary/50 via-transparent to-primary/15"
               onReady={() => setHeroVideoReady(true)}
               showScrollPrompt
             />
@@ -429,6 +433,8 @@ export default function App() {
               trackHeightClass={isMobile ? 'h-[460vh]' : 'h-[450vh]'}
               smoothing={isMobile ? 0.28 : 0.22}
               finishAt={0.96}
+              stageBgClass="bg-[#0F1105]"
+              sidePanel={(activeChapter) => <AH333DetailsPanel activeChapter={activeChapter} />}
             />
             <Experience />
             <ScrollAnimationShowcase
@@ -447,6 +453,7 @@ export default function App() {
             />
             <Applications />
             <WhyChooseUs />
+            <ClientLogos />
             <FinalCTA />
           </>
         )}

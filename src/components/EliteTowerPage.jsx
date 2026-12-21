@@ -6,75 +6,75 @@ const GALLERY_ANGLES = [
   {
     id: 'front',
     label: 'Studio Profile',
-    caption: 'Gold & Black anodized stainless steel chassis with glossy black glass front panel',
+    caption: 'Black marble glass front with stainless steel chassis',
     src: ELITE_TOWER_IMAGES.studioFront,
-    alt: 'ALSAMA Scent Elite Tower Aroma Diffuser A316-V2.0 studio front angle in Gold and Black',
+    alt: 'ALSAMA Scent A-H333 Smart HVAC Aroma Diffuser studio front angle in Black Marble',
     fit: 'contain',
   },
   {
     id: 'ambient',
     label: 'Ambient Diffusion',
-    caption: 'Vertical micro-mist dispersion with architectural warm metallic illumination',
+    caption: 'Waterless cold-air micro-mist dispersion in a serene luxury interior',
     src: ELITE_TOWER_IMAGES.ambientShowcase,
-    alt: 'ALSAMA Scent Elite Tower Aroma Diffuser diffusing fine fragrance mist in a luxury setting',
+    alt: 'ALSAMA Scent A-H333 Smart HVAC Aroma Diffuser diffusing fine fragrance mist in a serene interior',
     fit: 'cover',
   },
   {
     id: 'interior',
     label: 'Architectural Fit',
-    caption: 'Designed to integrate seamlessly into refined hospitality and executive interiors',
+    caption: 'Designed for central HVAC integration and refined commercial interiors',
     src: ELITE_TOWER_IMAGES.interiorScene,
-    alt: 'ALSAMA Scent tower diffuser placed in a serene architectural interior',
+    alt: 'ALSAMA Scent A-H333 Smart HVAC Aroma Diffuser placed in a serene architectural interior',
     fit: 'cover',
   },
 ];
 
 const KEY_METRICS = [
   {
-    id: 'area',
-    target: 900,
-    suffix: ' m²',
-    label: 'Max Coverage Area',
-    sublabel: 'Approx. 9,700 sq. ft.',
-    icon: 'open_in_full',
-  },
-  {
-    id: 'volume',
-    target: 2700,
-    suffix: ' m³',
-    label: 'Max Coverage Volume',
-    sublabel: 'Large-scale architectural reach',
-    icon: 'view_in_ar',
-  },
-  {
     id: 'capacity',
     target: 1000,
-    suffix: ' ml',
-    label: 'Fragrance Oil Capacity',
-    sublabel: 'Extended refill intervals',
+    suffix: ' mL',
+    label: 'Max Oil Capacity',
+    sublabel: '200 / 500 / 1000 mL (S · M · L)',
     icon: 'water_drop',
   },
   {
     id: 'power',
-    target: 11,
-    suffix: ' W',
-    label: 'Rated Power',
-    sublabel: 'DC 12V · 2A energy-efficient',
+    target: 10,
+    suffix: '.6 W',
+    label: 'Max Rated Power',
+    sublabel: '5.1 W / 8 W / 10.6 W · DC 12V',
     icon: 'bolt',
+  },
+  {
+    id: 'sizes',
+    target: 3,
+    suffix: ' Sizes',
+    label: 'Modular Versions',
+    sublabel: 'A-H333 S, M & L configurations',
+    icon: 'view_in_ar',
+  },
+  {
+    id: 'iot',
+    target: 24,
+    suffix: '/7',
+    label: 'Smart IoT & Oil Alert',
+    sublabel: 'App control & real-time oil level',
+    icon: 'sensors',
   },
 ];
 
 const TECH_SPECS = [
-  { label: 'Model', value: 'A316-V2.0' },
-  { label: 'Dimensions & Weight', value: '195 × 150 × 585 mm · 3.6 kg' },
-  { label: 'Material & Finish', value: 'Glass & Stainless Steel · Gold & Black' },
-  { label: 'Maximum Coverage', value: '900 m² (~9,700 sq. ft.) / 2,700 m³' },
-  { label: 'Fragrance Oil Capacity', value: '1,000 ml' },
-  { label: 'Fragrance Consumption', value: '0.13–5.0 g/h' },
-  { label: 'Power Supply', value: 'DC 12V · 2A · 11W' },
-  { label: 'Distribution Fan', value: 'Built-in (Standard)' },
-  { label: 'Smart IoT & Remote Management', value: 'Optional' },
-  { label: 'Installation', value: 'Freestanding, wall-mounted & embedded' },
+  { label: 'Model', value: 'A-H333 (S / M / L)' },
+  { label: 'Type', value: 'Commercial / HVAC Aroma Diffuser' },
+  { label: 'Dimensions', value: 'S: 167×188×86 · M: 220×243×111 · L: 259×292×119 mm' },
+  { label: 'Oil Capacity', value: '200 mL (S) · 500 mL (M) · 1000 mL (L)' },
+  { label: 'Power & Voltage', value: '5.1 W (S) · 8 W (M) · 10.6 W (L) · DC 12V' },
+  { label: 'Weight', value: '1.4 kg (S) · 2.4 kg (M) · 3.4 kg (L)' },
+  { label: 'Material & Finish', value: 'Glass + Stainless Steel · Black (Pure White / Rose Gold)' },
+  { label: 'Diffusion Method', value: 'Waterless Cold-Air Diffusion' },
+  { label: 'Smart Control', value: 'Smart App Control, IoT Management & Oil Monitoring' },
+  { label: 'System Integration', value: 'Central HVAC & Fresh-Air Systems' },
 ];
 
 const IDEAL_APPLICATIONS = [
@@ -116,48 +116,48 @@ const INSTALLATION_OPTIONS = [
     title: 'Freestanding',
     badge: 'Plug & Place',
     description:
-      'Position directly on marble, stone, or hardwood floors with its integrated weighted base for immediate architectural presence.',
+      'Position directly on tabletops, marble consoles, or floors with its balanced rounded-square chassis and anti-slip feet.',
   },
   {
     id: 'wall-mounted',
     title: 'Wall-Mounted',
     badge: 'Space-Saving',
     description:
-      'Elevate the tower cleanly off the floor in narrow corridors, reception foyers, or high-traffic retail zones.',
+      'Mount the compact A-H333 cleanly on walls in corridors, reception foyers, or retail zones.',
   },
   {
     id: 'embedded',
-    title: 'Embedded',
-    badge: 'Architectural Flush',
+    title: 'HVAC Integrated',
+    badge: 'Central HVAC',
     description:
-      'Recess into custom millwork, columns, or wall niches so only the sleek black glass facade remains visible.',
+      'Connect directly to central air-conditioning and fresh-air ductwork for uniform whole-building scenting.',
   },
 ];
 
 const FAQS = [
   {
-    q: 'What space size can the Elite Tower Aroma Diffuser cover?',
-    a: 'Model A316-V2.0 is engineered for large commercial and luxury spaces, delivering a maximum coverage area of 900 m² (approximately 9,700 sq. ft.) and a maximum coverage volume of 2,700 m³.',
+    q: 'What sizes are available for the A-H333 Smart HVAC Aroma Diffuser?',
+    a: 'Model A-H333 is available in three versions—S (200 mL, 5.1 W, 1.4 kg), M (500 mL, 8 W, 2.4 kg), and L (1000 mL, 10.6 W, 3.4 kg)—to fit different commercial and residential installation requirements.',
   },
   {
-    q: 'How is the Smart IoT and remote management feature configured?',
-    a: 'Smart IoT connectivity is an optional configuration. When equipped with the compatible IoT configuration, it enables intelligent fragrance scheduling and remote management across your spaces.',
+    q: 'How do Smart App Control and Real-Time Oil Monitoring work?',
+    a: 'The A-H333 supports remote app setup, scheduling, fragrance intensity regulation, and multi-device IoT management, while real-time oil monitoring sends low-level notifications before refills are needed.',
   },
   {
-    q: 'What installation methods are supported?',
-    a: 'The Elite Tower Aroma Diffuser supports three installation styles: freestanding floor placement, wall-mounted installation, and embedded architectural integration.',
+    q: 'Can the A-H333 connect to central HVAC systems?',
+    a: 'Yes. The A-H333 is engineered for seamless connection with central air-conditioning and fresh-air systems, and also supports freestanding or wall-mounted placement.',
   },
   {
-    q: 'What are the reservoir capacity and consumption rates?',
-    a: 'It houses a generous 1,000 ml fragrance oil reservoir with adjustable consumption ranging from 0.13 to 5.0 g/h, allowing you to tailor intensity to your room volume.',
+    q: 'Does it use waterless diffusion?',
+    a: 'Yes. It uses pure fragrance oil directly without mixing it with water, preserving consistent aromatic fidelity.',
   },
   {
-    q: 'Which finishes and materials are available?',
-    a: 'The confirmed available finish is Gold and Black, constructed from premium glass and stainless steel with a glossy black front panel. Additional color variants are only offered upon confirmation.',
+    q: 'Which materials and finishes are available?',
+    a: 'Constructed from Glass + Stainless Steel with Black as the official finish, alongside Pure White and Rose Gold ALSAMA SCENT variants.',
   },
   {
     q: 'What are the electrical power requirements?',
-    a: 'The unit operates on DC 12V input voltage at 2A input current with an energy-efficient 11W rated power, and includes a built-in fragrance distribution fan as standard.',
+    a: 'All A-H333 versions operate on DC 12V, drawing 5.1 W (S), 8 W (M), or 10.6 W (L).',
   },
 ];
 
@@ -201,12 +201,20 @@ function InstallationIllustration({ type }) {
     return (
       <svg viewBox="0 0 160 120" className="w-full h-28 text-primary" fill="none" aria-hidden="true">
         <line x1="20" y1="102" x2="140" y2="102" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-        <rect x="66" y="24" width="28" height="72" rx="3" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
-        <rect x="70" y="29" width="20" height="62" rx="1.5" fill="currentColor" fillOpacity="0.85" />
-        <rect x="61" y="96" width="38" height="5" rx="1.5" fill="#B89A79" />
-        <path d="M80 18 C77 12, 83 10, 80 4" stroke="#B89A79" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M74 20 C71 15, 75 12, 73 8" stroke="#A7B9AE" strokeWidth="1.2" strokeLinecap="round" />
-        <path d="M86 20 C89 15, 85 12, 87 8" stroke="#A7B9AE" strokeWidth="1.2" strokeLinecap="round" />
+        {/* Top-left nozzle */}
+        <rect x="59" y="29" width="12" height="5" rx="1.5" fill="currentColor" />
+        {/* Rounded-square A-H333 body */}
+        <rect x="50" y="34" width="60" height="62" rx="8" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="55" y="39" width="50" height="52" rx="5" fill="currentColor" fillOpacity="0.9" />
+        {/* Subtle marble vein & smart ring */}
+        <path d="M56 54 C68 58, 76 70, 98 82" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="94" cy="54" r="2.2" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1" />
+        {/* Feet */}
+        <rect x="58" y="96" width="8" height="4" rx="1" fill="#B89A79" />
+        <rect x="94" y="96" width="8" height="4" rx="1" fill="#B89A79" />
+        {/* Mist */}
+        <path d="M65 24 C62 18, 68 14, 65 7" stroke="#B89A79" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M61 25 C58 20, 62 16, 60 11" stroke="#A7B9AE" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
     );
   }
@@ -215,21 +223,35 @@ function InstallationIllustration({ type }) {
       <svg viewBox="0 0 160 120" className="w-full h-28 text-primary" fill="none" aria-hidden="true">
         <rect x="24" y="14" width="112" height="88" rx="2" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" strokeDasharray="3 3" />
         <line x1="20" y1="104" x2="140" y2="104" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-        <rect x="58" y="34" width="8" height="4" fill="#B89A79" />
-        <rect x="58" y="68" width="8" height="4" fill="#B89A79" />
-        <rect x="66" y="22" width="28" height="66" rx="3" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
-        <rect x="70" y="27" width="20" height="56" rx="1.5" fill="currentColor" fillOpacity="0.85" />
-        <path d="M80 16 C77 11, 83 9, 80 4" stroke="#B89A79" strokeWidth="1.4" strokeLinecap="round" />
+        <rect x="42" y="46" width="8" height="4" fill="#B89A79" />
+        <rect x="42" y="76" width="8" height="4" fill="#B89A79" />
+        {/* Top-left nozzle */}
+        <rect x="59" y="25" width="12" height="5" rx="1.5" fill="currentColor" />
+        {/* Rounded-square A-H333 body */}
+        <rect x="50" y="30" width="60" height="60" rx="8" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
+        <rect x="55" y="35" width="50" height="50" rx="5" fill="currentColor" fillOpacity="0.9" />
+        <path d="M56 50 C68 54, 76 66, 98 78" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="94" cy="50" r="2.2" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1" />
+        {/* Mist */}
+        <path d="M65 20 C62 14, 68 11, 65 5" stroke="#B89A79" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 160 120" className="w-full h-28 text-primary" fill="none" aria-hidden="true">
-      <rect x="24" y="14" width="112" height="88" rx="2" fill="currentColor" fillOpacity="0.04" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.2" />
-      <rect x="62" y="22" width="36" height="74" rx="2" fill="#FFFFFF" stroke="#B89A79" strokeWidth="1.5" strokeDasharray="3 2" />
-      <rect x="67" y="26" width="26" height="66" rx="2" fill="currentColor" fillOpacity="0.9" />
-      <circle cx="80" cy="82" r="2.2" stroke="#FFFFFF" strokeWidth="1.2" />
-      <path d="M80 17 C77 12, 83 10, 80 5" stroke="#B89A79" strokeWidth="1.4" strokeLinecap="round" />
+      {/* HVAC Duct */}
+      <rect x="86" y="14" width="54" height="22" rx="3" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
+      <line x1="94" y1="21" x2="132" y2="21" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" />
+      <line x1="94" y1="28" x2="132" y2="28" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" />
+      {/* Tube connecting nozzle to HVAC duct */}
+      <path d="M54 36 C54 22, 66 24, 86 25" stroke="#B89A79" strokeWidth="2.2" strokeLinecap="round" />
+      {/* Top-left nozzle */}
+      <rect x="48" y="36" width="12" height="5" rx="1.5" fill="currentColor" />
+      {/* Rounded-square A-H333 body */}
+      <rect x="40" y="41" width="58" height="58" rx="8" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="45" y="46" width="48" height="48" rx="5" fill="currentColor" fillOpacity="0.9" />
+      <path d="M46 60 C58 64, 66 74, 86 84" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="82" cy="59" r="2.2" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1" />
     </svg>
   );
 }
@@ -251,7 +273,7 @@ export default function EliteTowerPage({ onBackToProducts }) {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = 'Elite Tower Aroma Diffuser | ALSAMA Scent';
+    document.title = 'A-H333 Smart HVAC Aroma Diffuser | ALSAMA Scent';
 
     const ensureMeta = (name, content) => {
       let tag = document.querySelector(`meta[name="${name}"]`);
@@ -274,7 +296,7 @@ export default function EliteTowerPage({ onBackToProducts }) {
 
     const cleanupDesc = ensureMeta(
       'description',
-      'Discover the ALSAMA Scent Elite Tower Aroma Diffuser featuring up to 900 m² coverage, 1,000 ml fragrance capacity, premium metallic construction and optional smart IoT technology.'
+      'Discover the ALSAMA Scent A-H333 Smart HVAC Aroma Diffuser with waterless diffusion, HVAC integration, smart app control, real-time oil monitoring, and S/M/L capacities.'
     );
     const cleanupKeywords = ensureMeta(
       'keywords',
@@ -321,9 +343,9 @@ export default function EliteTowerPage({ onBackToProducts }) {
   return (
     <article className="bg-surface text-on-surface min-h-screen overflow-x-clip">
       {/* 1. Hero Section with 3D Showcase */}
-      <section className="relative overflow-hidden bg-surface pt-20 sm:pt-28 pb-10 sm:pb-section-sm lg:pb-section-lg border-b border-outline-variant">
+      <section className="relative overflow-hidden bg-surface pt-20 sm:pt-24 pb-10 sm:pb-16 lg:pb-20 border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 sm:pb-4">
             <button
               type="button"
               onClick={onBackToProducts}
@@ -336,8 +358,8 @@ export default function EliteTowerPage({ onBackToProducts }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col gap-5 z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 z-10 lg:pt-2">
               <div className="flex flex-col gap-1.5 sm:gap-2">
                 <h1 className="font-display text-[28px] leading-[33px] sm:text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance break-words">
                   Elevate Every Space.
@@ -352,14 +374,13 @@ export default function EliteTowerPage({ onBackToProducts }) {
 
               <div className="pt-2 border-t border-outline-variant">
                 <h2 className="font-title text-xl sm:text-title-lg text-on-surface mb-1.5 sm:mb-2">
-                  Elite Tower Aroma Diffuser
+                  A-H333 Smart HVAC Aroma Diffuser
                 </h2>
                 <p className="font-body text-sm sm:text-body-lg text-on-surface-variant text-pretty max-w-prose">
-                  Transform your environment with the Elite Tower Aroma Diffuser, a premium
-                  fragrance diffusion system designed for large commercial and luxury spaces.
-                  Combining sophisticated metallic construction, powerful fragrance distribution and
-                  intelligent control technology, it delivers an elegant and consistent aromatic
-                  experience.
+                  Smart Scenting. Seamlessly Integrated. The A-H333 is a smart HVAC aroma diffuser
+                  designed for premium commercial spaces—combining waterless fragrance diffusion,
+                  HVAC integration, intelligent regulation, app-based remote control, and real-time
+                  oil monitoring.
                 </p>
               </div>
 
@@ -390,76 +411,40 @@ export default function EliteTowerPage({ onBackToProducts }) {
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
                 style={tiltStyle}
-                className="hero-3d-card relative w-full max-w-md bg-pure-white border border-outline-variant rounded-xs p-gutter-md shadow-sm overflow-hidden"
+                className="group hero-3d-card relative w-full max-w-sm lg:max-w-[400px] bg-pure-white border border-outline-variant rounded-xs p-gutter-md shadow-sm overflow-hidden"
               >
                 <div
                   className="hero-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-pure-white/40 z-10"
                   aria-hidden="true"
                 />
 
-                <div className="relative aspect-[3/4] overflow-hidden bg-surface-container/40 flex items-center justify-center">
+                <div className="relative aspect-square overflow-hidden bg-surface-container/40 flex items-center justify-center">
                   <img
-                    key={selectedAngle.id}
-                    src={selectedAngle.src}
-                    alt={selectedAngle.alt}
-                    className={`w-full h-full transition-all duration-500 ${
-                      selectedAngle.fit === 'cover' ? 'object-cover' : 'object-contain p-4'
-                    }`}
+                    src={ELITE_TOWER_IMAGES.studioFront}
+                    alt={GALLERY_ANGLES[0].alt}
+                    className="w-full h-full object-contain p-4 transition-all duration-300 ease-out group-hover:opacity-0 group-hover:scale-95"
+                  />
+                  <img
+                    src={ELITE_TOWER_IMAGES.ambientShowcase}
+                    alt={GALLERY_ANGLES[1].alt}
+                    className="absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
                   />
                 </div>
 
-                <div className="pt-4 pb-1 px-1 flex items-center justify-between gap-4 border-t border-outline-variant mt-4">
+                <div className="pt-3 pb-1 px-1 flex items-center justify-between gap-4 border-t border-outline-variant mt-3">
                   <div className="flex flex-col min-w-0">
                     <span className="font-label text-label-sm uppercase text-on-surface-variant truncate">
                       {selectedAngle.label}
                     </span>
                     <span className="font-body text-sm text-on-surface truncate">
-                      Elite Tower · Gold &amp; Black
+                      A-H333 · Black Marble
                     </span>
                   </div>
                   <span className="font-mono text-mono-sm text-on-surface-variant shrink-0">
-                    A316-V2.0
+                    A-H333
                   </span>
                 </div>
               </div>
-
-              {/* Multi-angle Thumbnail Switcher */}
-              <div
-                role="tablist"
-                aria-label="Product angles"
-                className="grid grid-cols-3 gap-1.5 sm:gap-2.5 w-full max-w-md"
-              >
-                {GALLERY_ANGLES.map((angle) => {
-                  const isActive = selectedAngle.id === angle.id;
-                  return (
-                    <button
-                      key={angle.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setSelectedAngle(angle)}
-                      className={`min-w-0 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-xs border text-center sm:text-left transition-all ${
-                        isActive
-                          ? 'bg-pure-white border-primary shadow-xs'
-                          : 'bg-pure-white/60 border-outline-variant hover:border-primary/40'
-                      }`}
-                    >
-                      <img
-                        src={angle.src}
-                        alt=""
-                        aria-hidden="true"
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xs object-cover shrink-0 bg-surface"
-                      />
-                      <span className="font-label text-[9px] sm:text-[11px] uppercase text-on-surface leading-tight break-words w-full">
-                        {angle.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="font-body text-xs text-on-surface-variant text-center max-w-md">
-                {selectedAngle.caption}
-              </p>
 
               <div className="lg:hidden w-full max-w-md pt-1">
                 <button
@@ -479,24 +464,26 @@ export default function EliteTowerPage({ onBackToProducts }) {
       </section>
 
       {/* 2. Key Specifications with Animated Counters */}
-      <section ref={metricsRef} className="py-5 sm:py-section-sm bg-primary text-on-primary border-b border-outline-variant">
+      <section ref={metricsRef} className="py-4 sm:py-6 bg-primary text-on-primary border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
             {KEY_METRICS.map((metric) => (
               <div
                 key={metric.id}
-                className="min-w-0 flex flex-col gap-1 sm:gap-2 p-2.5 sm:p-6 rounded-xs border border-pure-white/15 bg-pure-white/5"
+                className="min-w-0 flex flex-col gap-0.5 sm:gap-1 p-2.5 sm:p-4 rounded-xs border border-pure-white/15 bg-pure-white/5"
               >
-                <span className="material-symbols-outlined text-tertiary text-lg sm:text-title-lg shrink-0" aria-hidden="true">
-                  {metric.icon}
-                </span>
-                <div className="font-display text-xl sm:text-headline-lg text-on-primary whitespace-nowrap leading-tight">
-                  <AnimatedCounter target={metric.target} suffix={metric.suffix} inView={metricsInView} />
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-tertiary text-base sm:text-xl shrink-0" aria-hidden="true">
+                    {metric.icon}
+                  </span>
+                  <div className="font-display text-lg sm:text-2xl text-on-primary whitespace-nowrap leading-tight">
+                    <AnimatedCounter target={metric.target} suffix={metric.suffix} inView={metricsInView} />
+                  </div>
                 </div>
-                <div className="font-label text-[9px] sm:text-label-sm uppercase text-on-primary/90 leading-tight">
+                <div className="font-label text-[9px] sm:text-[11px] uppercase text-on-primary/90 leading-tight pt-0.5">
                   {metric.label}
                 </div>
-                <div className="font-body text-[10px] sm:text-xs text-on-primary/70 leading-tight">
+                <div className="font-body text-[10px] sm:text-[11px] text-on-primary/70 leading-tight">
                   {metric.sublabel}
                 </div>
               </div>
@@ -538,25 +525,25 @@ export default function EliteTowerPage({ onBackToProducts }) {
                   <span className="material-symbols-outlined text-primary text-base sm:text-body-lg mt-0.5 shrink-0" aria-hidden="true">
                     check_circle
                   </span>
-                  <span>Built-in fragrance distribution fan for wide-area circulation</span>
+                  <span>Waterless cold-air diffusion with HVAC &amp; fresh-air integration</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="material-symbols-outlined text-primary text-base sm:text-body-lg mt-0.5 shrink-0" aria-hidden="true">
                     check_circle
                   </span>
-                  <span>Large 1,000 ml fragrance oil reservoir</span>
+                  <span>Multiple sizes: S (200 mL), M (500 mL), and L (1000 mL)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="material-symbols-outlined text-primary text-base sm:text-body-lg mt-0.5 shrink-0" aria-hidden="true">
                     check_circle
                   </span>
-                  <span>Adjustable fragrance consumption from 0.13 to 5.0 g/h</span>
+                  <span>Real-time oil monitoring with low-level notifications</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="material-symbols-outlined text-primary text-base sm:text-body-lg mt-0.5 shrink-0" aria-hidden="true">
                     check_circle
                   </span>
-                  <span>Energy-efficient 11W rated power (DC 12V, 2A)</span>
+                  <span>Energy-efficient DC 12V operation (5.1 W / 8 W / 10.6 W)</span>
                 </li>
               </ul>
             </div>
@@ -647,8 +634,8 @@ export default function EliteTowerPage({ onBackToProducts }) {
               </h2>
             </div>
             <p className="font-body text-sm sm:text-body-md text-on-surface-variant max-w-md text-pretty">
-              Engineered to scent environments up to 900 m² (2,700 m³) with consistent aromatic
-              balance.
+              Engineered for hotels, offices, shopping malls, showrooms, restaurants, and premium
+              residences with consistent aromatic balance.
             </p>
           </div>
 
@@ -770,12 +757,12 @@ export default function EliteTowerPage({ onBackToProducts }) {
               Contact Us
             </h2>
             <p className="font-body text-xs sm:text-body-md text-on-surface-variant max-w-xl text-pretty">
-              Inquire about the Elite Tower Aroma Diffuser (Model A316-V2.0), installation options,
-              or optional smart IoT configuration for your space.
+              Inquire about the A-H333 Smart HVAC Aroma Diffuser (S, M, or L), HVAC integration, or
+              smart IoT configuration for your space.
             </p>
           </div>
 
-          <ContactFormCard productContext="Elite Tower Aroma Diffuser" />
+          <ContactFormCard productContext="A-H333 Smart HVAC Aroma Diffuser" />
         </div>
       </section>
 

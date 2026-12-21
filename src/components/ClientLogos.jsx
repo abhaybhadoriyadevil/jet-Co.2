@@ -21,7 +21,7 @@ export default function ClientLogos() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin mb-4 sm:mb-7 text-center">
         <span className="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-on-surface-variant">
-          Trusted By Leading Spaces
+          Trusted By Leading Companies
         </span>
       </div>
 

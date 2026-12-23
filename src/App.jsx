@@ -135,6 +135,7 @@ import AccountModal from "./components/AccountModal";
 import WhatsAppButton from "./components/WhatsAppButton";
 import AH333DetailsPanel from "./components/AH333DetailsPanel";
 import ClientLogos from "./components/ClientLogos";
+import AppDownloadBanner from "./components/AppDownloadBanner";
 import { BOTANICAL_OILS } from "./data/catalog";
 
 const BASE_PATH = import.meta.env.BASE_URL.endsWith("/")
@@ -430,6 +431,8 @@ export default function App() {
           </>
         )}
       </main>
+
+      <AppDownloadBanner />
 
       <Footer onNavigate={handleNavigate} />
 

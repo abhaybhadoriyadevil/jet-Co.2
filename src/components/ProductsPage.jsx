@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CATALOG_PRODUCTS, PRODUCT_CATEGORIES, SIGNATURE_BOTTLES } from "../data/catalog";
+import EliteTowerPage from "./EliteTowerPage";
 import bannerCommercial from "../../assets/images/Luxury Diffuser in a Serene Interior.png";
 import platformImg from "../../assets/images/plateform.png";
 import commercialCategoryImg from "../../assets/images/Smart Black Marble Fragrance Diffuser.png";
@@ -137,9 +138,13 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
     CATEGORY_BANNERS[activeCategory] || CATEGORY_BANNERS.commercial;
 
   return (
-    <section className="pt-20 sm:pt-28 pb-section-sm lg:pb-section-lg bg-surface min-h-screen border-b border-outline-variant">
+    <section
+      className={`pt-20 sm:pt-28 bg-surface min-h-screen border-b border-outline-variant ${
+        activeCategory === "commercial" ? "pb-0" : "pb-section-sm lg:pb-section-lg"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
-        <div className="flex flex-col gap-4 sm:gap-6 pb-6 sm:pb-10 border-b border-outline-variant">
+        <div className="flex flex-col gap-4 sm:gap-6 pb-2 sm:pb-4">
           <button
             type="button"
             onClick={onBackHome}
@@ -260,29 +265,37 @@ export default function ProductsPage({ onSelectProduct, onBackHome }) {
             </div>
           </div>
         </div>
-
-        <div className="pt-8 sm:pt-12 flex flex-col gap-10 sm:gap-14">
-          {categorySections.map((section) => (
-            <div key={section.id} className="flex flex-col gap-4 sm:gap-6">
-              <div className="border-b border-outline-variant pb-2 sm:pb-3">
-                <h2 className="font-headline text-lg sm:text-headline-md text-on-surface uppercase break-words">
-                  {section.label}
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6 items-stretch">
-                {section.items.map((product) => (
-                  <ProductCard
-                    key={`${section.id}-${product.id}`}
-                    product={product}
-                    onSelectProduct={onSelectProduct}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
+
+      {activeCategory === "commercial" ? (
+        <div className="mt-6 sm:mt-8 border-t border-outline-variant">
+          <EliteTowerPage embedded />
+        </div>
+      ) : (
+        <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
+          <div className="pt-8 sm:pt-12 flex flex-col gap-10 sm:gap-14">
+            {categorySections.map((section) => (
+              <div key={section.id} className="flex flex-col gap-4 sm:gap-6">
+                <div className="border-b border-outline-variant pb-2 sm:pb-3">
+                  <h2 className="font-headline text-lg sm:text-headline-md text-on-surface uppercase break-words">
+                    {section.label}
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6 items-stretch">
+                  {section.items.map((product) => (
+                    <ProductCard
+                      key={`${section.id}-${product.id}`}
+                      product={product}
+                      onSelectProduct={onSelectProduct}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

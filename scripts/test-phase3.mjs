@@ -156,7 +156,7 @@ test('60 FPS manifest & generated WebP frames validation (when generated)', () =
     return; // Will be validated after conversion completes
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  const expectedIds = ['home', 'collection-3d', 'showcase-3d', 'atmosphere-3d'];
+  const expectedIds = ['home', 'showcase-3d'];
   for (const id of expectedIds) {
     assert.ok(manifest[id], `Missing manifest entry for ${id}`);
     for (const tier of ['desktop', 'mobile', 'low']) {

@@ -256,7 +256,7 @@ function InstallationIllustration({ type }) {
   );
 }
 
-export default function EliteTowerPage({ onBackToProducts }) {
+export default function EliteTowerPage({ onBackToProducts, embedded = false }) {
   const [selectedAngle, setSelectedAngle] = useState(GALLERY_ANGLES[0]);
   const [tiltStyle, setTiltStyle] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
@@ -272,6 +272,7 @@ export default function EliteTowerPage({ onBackToProducts }) {
   };
 
   useEffect(() => {
+    if (embedded) return undefined;
     const prevTitle = document.title;
     document.title = 'A-H333 Smart HVAC Aroma Diffuser | ALSAMA Scent';
 
@@ -341,22 +342,28 @@ export default function EliteTowerPage({ onBackToProducts }) {
   };
 
   return (
-    <article className="bg-surface text-on-surface min-h-screen overflow-x-clip">
+    <article className={`bg-surface text-on-surface overflow-x-clip ${embedded ? '' : 'min-h-screen'}`}>
       {/* 1. Hero Section with 3D Showcase */}
-      <section className="relative overflow-hidden bg-surface pt-20 sm:pt-24 pb-10 sm:pb-16 lg:pb-20 border-b border-outline-variant">
+      <section
+        className={`relative overflow-hidden bg-surface border-b border-outline-variant ${
+          embedded ? 'pt-8 sm:pt-12 pb-10 sm:pb-16' : 'pt-20 sm:pt-24 pb-10 sm:pb-16 lg:pb-20'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-page-margin">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 sm:pb-4">
-            <button
-              type="button"
-              onClick={onBackToProducts}
-              className="inline-flex items-center gap-1.5 font-label text-xs sm:text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors"
-            >
-              <span className="material-symbols-outlined text-base sm:text-body-lg" aria-hidden="true">
-                arrow_back
-              </span>
-              <span>Back to Products</span>
-            </button>
-          </div>
+          {!embedded && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 sm:pb-4">
+              <button
+                type="button"
+                onClick={onBackToProducts}
+                className="inline-flex items-center gap-1.5 font-label text-xs sm:text-label-sm uppercase text-on-surface-variant hover:text-on-surface transition-colors"
+              >
+                <span className="material-symbols-outlined text-base sm:text-body-lg" aria-hidden="true">
+                  arrow_back
+                </span>
+                <span>Back to Products</span>
+              </button>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 z-10 lg:pt-2">
@@ -749,7 +756,9 @@ export default function EliteTowerPage({ onBackToProducts }) {
       {/* Contact Form Section (just above Footer) */}
       <section
         id="elite-tower-contact"
-        className="py-8 sm:py-section-sm lg:py-section-lg bg-surface border-b border-outline-variant scroll-mt-20"
+        className={`py-8 sm:py-section-sm lg:py-section-lg bg-surface scroll-mt-20 ${
+          embedded ? '' : 'border-b border-outline-variant'
+        }`}
       >
         <div className="max-w-4xl mx-auto px-2.5 sm:px-page-margin">
           <div className="flex flex-col gap-1.5 sm:gap-2 mb-5 sm:mb-8 px-1.5 sm:px-0">

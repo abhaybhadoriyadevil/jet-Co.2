@@ -13,9 +13,7 @@ const RIFE_MODEL = path.join(RIFE_DIR, 'rife-v4.6');
 
 const VIDEOS = [
   { id: 'home', file: '1.mp4', sourceFps: 24, durationSec: 10.0, targetFrames: 600 },
-  { id: 'collection-3d', file: '3.mp4', sourceFps: 24, durationSec: 8.0, targetFrames: 480 },
   { id: 'showcase-3d', file: '2.mp4', sourceFps: 24, durationSec: 4.0, targetFrames: 240 },
-  { id: 'atmosphere-3d', file: '6.mp4', sourceFps: 24, durationSec: 8.0, targetFrames: 480 },
 ];
 
 const TIERS = {
